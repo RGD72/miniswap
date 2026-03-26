@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mini Brands — Relatório Estratégico 2026</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #F8F5EF;
+    --surface: #FFFFFF;
+    --surface2: #F2EDE4;
+    --border: rgba(60,50,30,0.12);
+    --border2: rgba(60,50,30,0.22);
+    --text: #1C1810;
+    --muted: #6B6355;
+    --accent: #D94F1E;
+    --accent2: #E8931A;
+    --teal: #1A7A72;
+    --purple: #5B3FA0;
+    --blue: #1B5FA8;
+    --green: #2A7A3A;
+    --gold: #B8860B;
+    --pill-bg: rgba(217,79,30,0.10);
+    --pill-text: #9E3510;
+    font-size: 16px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* COVER */
+  .cover {
+    background: var(--text);
+    color: #F8F5EF;
+    padding: 80px 60px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .cover::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 420px; height: 420px;
+    border-radius: 50%;
+    border: 80px solid rgba(217,79,30,0.15);
+  }
+  .cover::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 30%;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    border: 50px solid rgba(232,147,26,0.10);
+  }
+  .cover-tag {
+    display: inline-block;
+    background: var(--accent);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 100px;
+    margin-bottom: 28px;
+  }
+  .cover h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(42px, 6vw, 76px);
+    line-height: 1.05;
+    margin-bottom: 16px;
+    position: relative;
+    z-index: 1;
+  }
+  .cover h1 em { color: var(--accent2); font-style: normal; }
+  .cover-sub {
+    font-size: 17px;
+    color: rgba(248,245,239,0.65);
+    max-width: 520px;
+    margin-bottom: 48px;
+    position: relative; z-index: 1;
+  }
+  .cover-meta {
+    display: flex;
+    gap: 40px;
+    font-size: 13px;
+    color: rgba(248,245,239,0.5);
+    position: relative; z-index: 1;
+  }
+  .cover-meta span { color: rgba(248,245,239,0.85); font-weight: 500; display: block; }
+
+  /* LAYOUT */
+  .container { max-width: 860px; margin: 0 auto; padding: 0 32px; }
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--border); }
+
+  /* SECTION HEADERS */
+  .sec-label {
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  h2 {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(28px, 4vw, 40px);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--text);
+  }
+  h3 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 22px;
+    margin-bottom: 12px;
+    color: var(--text);
+  }
+  p { color: var(--muted); margin-bottom: 16px; }
+  p strong { color: var(--text); font-weight: 500; }
+
+  /* CALLOUT */
+  .callout {
+    background: var(--surface);
+    border-left: 4px solid var(--accent);
+    border-radius: 0 10px 10px 0;
+    padding: 20px 24px;
+    margin: 28px 0;
+  }
+  .callout p { margin: 0; font-size: 15px; }
+  .callout strong { color: var(--accent); }
+
+  /* STAT GRID */
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 18px;
+    text-align: center;
+  }
+  .stat-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .stat-num.teal { color: var(--teal); }
+  .stat-num.purple { color: var(--purple); }
+  .stat-num.blue { color: var(--blue); }
+  .stat-label {
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  /* PILLAR CARDS */
+  .pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 16px;
+    margin: 28px 0;
+  }
+  .pillar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+  }
+  .pillar-icon {
+    width: 40px; height: 40px;
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px;
+    margin-bottom: 14px;
+  }
+  .pillar-card h4 {
+    font-weight: 500;
+    font-size: 15px;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .pillar-card p { font-size: 14px; margin: 0; }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 500;
+    padding: 3px 10px;
+    border-radius: 100px;
+    background: var(--pill-bg);
+    color: var(--pill-text);
+    margin: 3px 3px 3px 0;
+  }
+  .tag.teal { background: rgba(26,122,114,0.10); color: #0E5A54; }
+  .tag.blue { background: rgba(27,95,168,0.10); color: #14457B; }
+  .tag.purple { background: rgba(91,63,160,0.10); color: #3D2679; }
+  .tag.gold { background: rgba(184,134,11,0.10); color: #7A5800; }
+  .tag.green { background: rgba(42,122,58,0.10); color: #1A5227; }
+
+  /* TIMELINE */
+  .timeline { margin: 28px 0; }
+  .tl-item {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 20px;
+    margin-bottom: 28px;
+    position: relative;
+  }
+  .tl-item::before {
+    content: '';
+    position: absolute;
+    left: 39px; top: 32px;
+    width: 2px; height: calc(100% + 14px);
+    background: var(--border);
+  }
+  .tl-item:last-child::before { display: none; }
+  .tl-year {
+    font-family: 'DM Serif Display', serif;
+    font-size: 13px;
+    color: var(--accent);
+    padding-top: 4px;
+    text-align: right;
+  }
+  .tl-dot {
+    position: absolute;
+    left: 34px; top: 8px;
+    width: 12px; height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 3px solid var(--bg);
+  }
+  .tl-body { padding-bottom: 8px; }
+  .tl-body h4 { font-size: 15px; font-weight: 500; margin-bottom: 4px; }
+  .tl-body p { font-size: 14px; margin: 0; }
+
+  /* PSYCHOLOGY CARDS */
+  .psych-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 14px;
+    margin: 28px 0;
+  }
+  .psych-card {
+    background: var(--surface2);
+    border-radius: 12px;
+    padding: 20px;
+    border: 1px solid var(--border);
+  }
+  .psych-icon { font-size: 28px; margin-bottom: 10px; line-height: 1; }
+  .psych-card h4 { font-size: 14px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+  .psych-card p { font-size: 13px; margin: 0; }
+
+  /* OPPORTUNITY CARDS */
+  .opp-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+    margin: 28px 0;
+  }
+  .opp-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 20px;
+    align-items: start;
+  }
+  .opp-card-inner {}
+  .opp-num {
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: var(--border2);
+    line-height: 1;
+    text-align: right;
+  }
+  .opp-card h3 { font-size: 19px; margin-bottom: 8px; }
+  .opp-card p { font-size: 14px; margin-bottom: 12px; }
+  .opp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .opp-meta {
+    display: flex;
+    gap: 24px;
+    margin-top: 16px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .opp-meta-item strong { display: block; color: var(--text); font-size: 14px; font-weight: 500; }
+
+  /* SWOT */
+  .swot-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3px;
+    margin: 28px 0;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+  .swot-q {
+    padding: 24px;
+    background: var(--surface);
+  }
+  .swot-q h4 {
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+  .swot-q.s h4 { color: var(--green); }
+  .swot-q.w h4 { color: var(--accent); }
+  .swot-q.o h4 { color: var(--blue); }
+  .swot-q.t h4 { color: var(--purple); }
+  .swot-q ul { padding-left: 18px; font-size: 14px; color: var(--muted); }
+  .swot-q ul li { margin-bottom: 6px; }
+
+  /* BRASIL DESTAQUE */
+  .brasil-box {
+    background: linear-gradient(135deg, #009C3B 0%, #009C3B 50%, #FFDF00 50%, #FFDF00 75%, #002776 75%);
+    border-radius: 14px;
+    padding: 28px;
+    margin: 28px 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .brasil-box::before {
+    content: '';
+    position: absolute;
+    inset: 4px;
+    background: var(--surface);
+    border-radius: 11px;
+  }
+  .brasil-inner {
+    position: relative;
+    z-index: 1;
+  }
+  .brasil-box h3 { color: var(--text); margin-bottom: 12px; }
+
+  /* CHART CONTAINER */
+  .chart-container {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px;
+    margin: 28px 0;
+  }
+  .chart-title {
+    font-size: 14px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    color: var(--muted);
+  }
+
+  /* FOOTER */
+  .report-footer {
+    background: var(--text);
+    color: rgba(248,245,239,0.5);
+    padding: 32px 60px;
+    font-size: 13px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .report-footer a { color: rgba(248,245,239,0.5); text-decoration: none; }
+
+  /* DIVIDER */
+  .divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+  /* QUOTE */
+  blockquote {
+    border-left: 3px solid var(--accent2);
+    padding: 16px 24px;
+    margin: 28px 0;
+    background: var(--surface);
+    border-radius: 0 10px 10px 0;
+    font-style: italic;
+    color: var(--muted);
+    font-size: 15px;
+  }
+  blockquote cite {
+    display: block;
+    font-style: normal;
+    font-size: 12px;
+    margin-top: 8px;
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* TABLE */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; margin: 20px 0; }
+  th {
+    background: var(--surface2);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: 500;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    border-bottom: 1px solid var(--border);
+  }
+  td {
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+    vertical-align: top;
+  }
+  td strong { color: var(--text); }
+  tr:last-child td { border-bottom: none; }
+
+  /* PROGRESS BAR */
+  .progress-row { margin-bottom: 16px; }
+  .progress-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 5px;
+    color: var(--muted);
+  }
+  .progress-label strong { color: var(--text); font-weight: 500; }
+  .progress-track {
+    height: 8px;
+    background: var(--surface2);
+    border-radius: 100px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: var(--accent);
+    transition: width 1s ease;
+  }
+  .progress-fill.teal { background: var(--teal); }
+  .progress-fill.blue { background: var(--blue); }
+  .progress-fill.purple { background: var(--purple); }
+  .progress-fill.gold { background: var(--gold); }
+
+  @media (max-width: 600px) {
+    .cover { padding: 48px 24px 40px; }
+    .container { padding: 0 20px; }
+    .swot-grid { grid-template-columns: 1fr; }
+    .opp-card { grid-template-columns: 1fr; }
+    .opp-num { text-align: left; font-size: 36px; }
+    .report-footer { flex-direction: column; gap: 12px; padding: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- CAPA -->
+<div class="cover">
+  <div class="cover-tag">Relatório Estratégico · Março 2026</div>
+  <h1>Zuru <em>Mini Brands</em><br>Estratégia & Oportunidades</h1>
+  <p class="cover-sub">Análise completa de produto, posicionamento de mercado e mapeamento de oportunidades de negócio para aproveitar o hype global das miniaturas colecionáveis.</p>
+  <div class="cover-meta">
+    <div>Categoria<span>Brinquedos Colecionáveis / Blind Box</span></div>
+    <div>Empresa<span>ZURU Group (Nova Zelândia / China)</span></div>
+    <div>Relevância BR<span>Alta — crescimento explosivo em 2025/26</span></div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- 1. VISÃO GERAL -->
+<section>
+  <p class="sec-label">01 — Visão Geral</p>
+  <h2>O que é a ZURU e como nasceu o fenômeno Mini Brands</h2>
+  <p>A <strong>ZURU Group</strong> foi fundada em 2003 na Nova Zelândia pelos irmãos Nick e Mat Mowbray. Ao longo de duas décadas, cresceu de uma pequena fabricante de brinquedos para uma potência global com distribuição em mais de 120 países e um portfólio que vai do Bunch-O-Balloons ao Monday Haircare.</p>
+  <p>O grande salto de relevância cultural veio em <strong>2020</strong>, com o lançamento do Mini Brands — uma linha de miniaturas em cápsulas surpresa (blind box) que replicam produtos reais do cotidiano: marcas de supermercado, brinquedos icônicos, sneakers, livros e muito mais. A série rapidamente se tornou uma <strong>sensação global no TikTok</strong>, com mais de 6 bilhões de visualizações para a hashtag #minibrands.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num">6B+</div>
+      <div class="stat-label">Views no TikTok<br>#minibrands</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num teal">120</div>
+      <div class="stat-label">Países com<br>distribuição ZURU</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num purple">+224%</div>
+      <div class="stat-label">Acima da meta:<br>Mini Brands Disney 100</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num blue">3/min</div>
+      <div class="stat-label">Unidades Mini Brands<br>vendidas (UK, 2023)</div>
+    </div>
+  </div>
+
+  <blockquote>
+    "Nossa missão é transformar tudo em mini. O nível de detalhe que entregamos — até texto legível em um romance em miniatura — é o que a comunidade ama."
+    <cite>— Nick Mowbray, CEO da ZURU, 2024</cite>
+  </blockquote>
+</section>
+
+<!-- 2. ESTRATÉGIA DE PRODUTO -->
+<section>
+  <p class="sec-label">02 — Estratégia de Produto</p>
+  <h2>Os pilares que construíram o sucesso</h2>
+  <p>O Mini Brands não é apenas um brinquedo. É um <strong>sistema de produto</strong> engenhosamente desenhado para maximizar a recorrência de compra, o engajamento social e a fidelização do colecionador. Cinco pilares fundamentais sustentam essa estratégia:</p>
+
+  <div class="pillar-grid">
+    <div class="pillar-card">
+      <div class="pillar-icon" style="background: rgba(217,79,30,0.12);">🎲</div>
+      <h4>Blind Box / Surpresa</h4>
+      <p>O conteúdo só é revelado na abertura. A aleatoriedade cria uma resposta dopaminérgica que incentiva compras repetidas e gera conteúdo de unboxing altamente compartilhável.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon" style="background: rgba(26,122,114,0.12);">🏷️</div>
+      <h4>Licenciamento Estratégico</h4>
+      <p>Parcerias com centenas de marcas reais (Reebok, Sketchers, Starbucks, Disney) criam reconhecimento imediato e trazem fãs de cada IP para o ecossistema Mini Brands.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon" style="background: rgba(27,95,168,0.12);">💰</div>
+      <h4>Acessibilidade de Preço</h4>
+      <p>Custo baixo por unidade mantém a barreira de entrada mínima. A ZURU destacou explicitamente sua política de estabilidade de preços mesmo durante a crise econômica.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon" style="background: rgba(91,63,160,0.12);">⭐</div>
+      <h4>Raridade e Escassez</h4>
+      <p>Itens "raros" e "ultra-raros" dentro das coleções criam hierarquias de valor, alimentam comunidades de troca e sustentam mercados secundários robustos.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon" style="background: rgba(184,134,11,0.12);">🔄</div>
+      <h4>Novidade Contínua</h4>
+      <p>Novas séries, edições temáticas (Disney, Foodies, Sneakers, Books) e collabs sazonais mantêm o interesse e forçam novos ciclos de compra mesmo entre colecionadores experientes.</p>
+    </div>
+    <div class="pillar-card">
+      <div class="pillar-icon" style="background: rgba(42,122,58,0.12);">📱</div>
+      <h4>Social-First Marketing</h4>
+      <p>O produto foi desenhado para ser filmado e compartilhado. A ZURU praticamente não precisa investir em publicidade tradicional: o UGC (user-generated content) faz o trabalho.</p>
+    </div>
+  </div>
+
+  <h3>Evolução das linhas de produto</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-year">2020</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <h4>Mini Brands original (Grocery Series)</h4>
+        <p>Lançamento com produtos de supermercado em miniatura. TikTok viraliza imediatamente com unboxings orgânicos.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2021</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <h4>Toy Mini Brands & Disney</h4>
+        <p>Expansão para miniaturas de brinquedos icônicos e primeira grande parceria com a Disney — 800M de impressões no UK sozinho.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2022–23</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <h4>Foodie Mini Brands & Disney 100</h4>
+        <p>Coleção especial do centenário Disney supera projeções em +224%. Foodie Series 2 com forte tração em múltiplos mercados.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2024</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <h4>Mini Books & Mini Sneakers</h4>
+        <p>Lançamentos "esgotaram em grandes redes" antes do previsto. Reebok e Sketchers entram para o universo Mini Brands.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-year">2025</div>
+      <div class="tl-dot"></div>
+      <div class="tl-body">
+        <h4>Fill the Fridge Playset — viral global</h4>
+        <p>A minigeladeira se torna o novo fenômeno viral. Lançada em junho/25 nos EUA, chega ao Brasil gerando filas de espera e mercado paralelo em cidades como Campo Grande.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. POSICIONAMENTO DE MERCADO -->
+<section>
+  <p class="sec-label">03 — Posicionamento de Mercado</p>
+  <h2>Como a ZURU se posiciona no tabuleiro competitivo</h2>
+
+  <p>A ZURU opera em um mercado de blind boxes e colecionáveis que estava avaliado em <strong>US$ 13,5 bilhões em 2024</strong> e deve atingir US$ 25 bilhões até 2034 (CAGR de 6,14%). O Mini Brands ocupa um nicho único nesse espaço.</p>
+
+  <div class="chart-container">
+    <div class="chart-title">Mapa competitivo — mercado global de blind boxes / colecionáveis (2025)</div>
+    <canvas id="bubbleChart" style="height: 300px;"></canvas>
+  </div>
+
+  <h3>Vantagens competitivas distintivas</h3>
+
+  <div class="progress-row">
+    <div class="progress-label"><strong>Reconhecimento de marca (licenças reais)</strong><span>95%</span></div>
+    <div class="progress-track"><div class="progress-fill" style="width:95%"></div></div>
+  </div>
+  <div class="progress-row">
+    <div class="progress-label"><strong>Velocidade de lançamento (time-to-market)</strong><span>90%</span></div>
+    <div class="progress-track"><div class="progress-fill teal" style="width:90%"></div></div>
+  </div>
+  <div class="progress-row">
+    <div class="progress-label"><strong>Presença no TikTok / viralidade orgânica</strong><span>98%</span></div>
+    <div class="progress-track"><div class="progress-fill blue" style="width:98%"></div></div>
+  </div>
+  <div class="progress-row">
+    <div class="progress-label"><strong>Acessibilidade de preço</strong><span>85%</span></div>
+    <div class="progress-track"><div class="progress-fill purple" style="width:85%"></div></div>
+  </div>
+  <div class="progress-row">
+    <div class="progress-label"><strong>Distribuição global (120 países)</strong><span>88%</span></div>
+    <div class="progress-track"><div class="progress-fill gold" style="width:88%"></div></div>
+  </div>
+
+  <h3>Posicionamento vs. concorrentes diretos</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Marca</th>
+        <th>Diferencial</th>
+        <th>Público-alvo</th>
+        <th>Fraqueza</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Mini Brands (ZURU)</strong></td>
+        <td>Marcas reais licenciadas em miniatura, unboxing viral, novos lançamentos rápidos</td>
+        <td>6–14 anos + adultos coletores</td>
+        <td>Depende de licenças; imitações baratas proliferam</td>
+      </tr>
+      <tr>
+        <td><strong>Labubu (Pop Mart)</strong></td>
+        <td>Arte exclusiva, figuras premium, edições limitadas com fila</td>
+        <td>Adultos jovens (18–35), nicho fashion</td>
+        <td>Preço mais alto; menos conteúdo para crianças</td>
+      </tr>
+      <tr>
+        <td><strong>L.O.L. Surprise! (MGA)</strong></td>
+        <td>Bonecas fashionistas em camadas de surpresa</td>
+        <td>Meninas 4–10 anos</td>
+        <td>Percepção de pico de hype já passado</td>
+      </tr>
+      <tr>
+        <td><strong>Shopkins (Moose Toys)</strong></td>
+        <td>Miniaturas de "comprinhas", comunidade forte</td>
+        <td>Meninas 5–12 anos</td>
+        <td>Sem evolução significativa; menos viral</td>
+      </tr>
+      <tr>
+        <td><strong>MGA's Miniverse</strong></td>
+        <td>Miniaturas de alimentos ultrarrealistas</td>
+        <td>Adultos, ASMR, niche collectors</td>
+        <td>Distribuição limitada; sem licenças de marcas famosas</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="swot-grid">
+    <div class="swot-q s">
+      <h4>Forças</h4>
+      <ul>
+        <li>Portfólio de licenças incomparável</li>
+        <li>Cadeia de suprimentos ágil (3 meses para lançar)</li>
+        <li>Dados de varejo em tempo real (Crisp)</li>
+        <li>Penetração em Walmart, Target, Amazon</li>
+        <li>Comunidade TikTok massiva e orgânica</li>
+      </ul>
+    </div>
+    <div class="swot-q w">
+      <h4>Fraquezas</h4>
+      <ul>
+        <li>Dependência de licenças de terceiros</li>
+        <li>Réplicas baratas da Shopee/AliExpress</li>
+        <li>Rating de crédito B4 (risco moderado)</li>
+        <li>Chegada tardia ao Brasil (sem distribuição oficial)</li>
+        <li>Sustentabilidade das embalagens plásticas</li>
+      </ul>
+    </div>
+    <div class="swot-q o">
+      <h4>Oportunidades</h4>
+      <ul>
+        <li>Mercado brasileiro subatendido e crescente</li>
+        <li>Expansão para adultos (fadiga digital / nostalgia)</li>
+        <li>Digital blind boxes / NFTs / colecionáveis virtuais</li>
+        <li>Collabs com marcas brasileiras (Havaianas, Bauducco)</li>
+        <li>TikTok Shop como canal de conversão direta</li>
+      </ul>
+    </div>
+    <div class="swot-q t">
+      <h4>Ameaças</h4>
+      <ul>
+        <li>Saturação rápida em categorias muito exploradas</li>
+        <li>Pop Mart / Labubu conquistando adultos jovens</li>
+        <li>Regulação de plástico descartável em brinquedos</li>
+        <li>Volatilidade de tarifas de importação (Brasil)</li>
+        <li>Dependência do algoritmo TikTok</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PSICOLOGIA DO CONSUMIDOR -->
+<section>
+  <p class="sec-label">04 — Psicologia do Consumidor</p>
+  <h2>Por que as pessoas são obcecadas com minibrands?</h2>
+  <p>O sucesso do Mini Brands não é acidente. Ele foi — intencionalmente ou não — construído sobre gatilhos psicológicos poderosos que criam um ciclo vicioso de consumo.</p>
+
+  <div class="psych-grid">
+    <div class="psych-card">
+      <div class="psych-icon">🧠</div>
+      <h4>Neotenia</h4>
+      <p>Somos programados evolutivamente para achar versões menores e simplificadas de objetos mais adoráveis. Mini = cute = irresistível.</p>
+    </div>
+    <div class="psych-card">
+      <div class="psych-icon">🎰</div>
+      <h4>Recompensa variável</h4>
+      <p>O mesmo princípio das slot machines. Não saber o que vem na cápsula cria antecipação e disparo de dopamina a cada abertura.</p>
+    </div>
+    <div class="psych-card">
+      <div class="psych-icon">😨</div>
+      <h4>FOMO</h4>
+      <p>Itens raros, edições limitadas e coleções que se esgotam criam medo de perder. A escassez percebida acelera a decisão de compra.</p>
+    </div>
+    <div class="psych-card">
+      <div class="psych-icon">🏆</div>
+      <h4>Completismo</h4>
+      <p>A necessidade de "completar" o álbum ou a geladeira é um drive poderoso. Falta apenas 1 item? O consumidor compra 10 cápsulas tentando encontrá-lo.</p>
+    </div>
+    <div class="psych-card">
+      <div class="psych-icon">🕰️</div>
+      <h4>Nostalgia</h4>
+      <p>Ver marcas da infância em miniatura reativa memórias afetivas em adultos, transformando uma compra em experiência emocional.</p>
+    </div>
+    <div class="psych-card">
+      <div class="psych-icon">👥</div>
+      <h4>Identidade social</h4>
+      <p>Colecionar e compartilhar Mini Brands constrói identidade de grupo. A coleção é um símbolo de pertencimento a uma comunidade online.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p><strong>O adulto como novo consumidor:</strong> Em 2025, especialistas apontaram que a popularidade de brinquedos entre adultos está ligada à chamada <strong>fadiga digital</strong> — o excesso de estímulos da vida hiperconectada. Produtos como Mini Brands unem nostalgia e colecionismo como forma de regulação emocional, transformando um brinquedo em objeto de conforto.</p>
+  </div>
+</section>
+
+<!-- 5. MERCADO BRASILEIRO -->
+<section>
+  <p class="sec-label">05 — Brasil em Destaque</p>
+  <h2>O Brasil: uma explosão represada</h2>
+
+  <div class="brasil-box">
+    <div class="brasil-inner">
+      <h3>🇧🇷 Situação atual no mercado brasileiro</h3>
+      <p>A minigeladeira Fill the Fridge foi lançada nos EUA em junho de 2025 e começou a viralizar no Brasil no início de 2026. O produto <strong>ainda não tem distribuição oficial</strong> no país — as compras acontecem via Mercado Livre, Amazon.br, Shopee e importadores informais. Lojas físicas já têm <strong>fila de espera</strong>, e versões paralelas da Shopee são vendidas por R$79 enquanto o original não chega.</p>
+    </div>
+  </div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-num">R$79</div>
+      <div class="stat-label">Versão paralela<br>disponível (Shopee)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num teal">100%</div>
+      <div class="stat-label">E-commerce<br>(canal dominante BR)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num purple">Alta</div>
+      <div class="stat-label">Demanda reprimida<br>sem oferta oficial</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-num blue">2026</div>
+      <div class="stat-label">Janela de oportunidade<br>para novos entrantes</div>
+    </div>
+  </div>
+
+  <p>A distribuidora <strong>Candide</strong> já representa Mini Brands no Brasil, mas a capilaridade do produto original ainda é limitada frente à demanda explosiva. Isso cria uma janela de oportunidade única: <strong>o hype chegou antes do produto</strong>.</p>
+
+  <p>Plataformas como Mercado Livre e Amazon Brasil concentram as vendas atuais, mas a maior parte dos consumidores ainda não tem acesso físico. O mercado paralelo com versões importadas pela Shopee/AliExpress já está estabelecido — o que comprova a demanda real e urgente.</p>
+</section>
+
+<!-- 6. OPORTUNIDADES DE NEGÓCIO -->
+<section>
+  <p class="sec-label">06 — Oportunidades de Negócio</p>
+  <h2>10 negócios para aproveitar o hype agora</h2>
+  <p>O fenômeno Mini Brands cria oportunidades em múltiplas frentes — desde revendas de alto giro até negócios de conteúdo e produtos derivados. Abaixo estão as principais oportunidades mapeadas, ordenadas da mais imediata à mais estrutural.</p>
+
+  <div class="opp-grid">
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Revenda especializada com curadoria</h3>
+        <p>Comprar Mini Brands em atacado (importação direta dos EUA, UK ou via distribuidoras) e revender com curadoria no Brasil. A chave é posicionar como <strong>loja especializada</strong>, não apenas revendedor — com guias de raridade, colecionadores e comunidade. Canal principal: Instagram + TikTok Shop + Shopee.</p>
+        <div class="opp-tags">
+          <span class="tag">Alta liquidez</span>
+          <span class="tag teal">Baixo investimento inicial</span>
+          <span class="tag blue">Imediato</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Ticket médio</strong>Unitário R$50–300</div>
+          <div class="opp-meta-item"><strong>Margem estimada</strong>40–80%</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>Imediato</div>
+        </div>
+      </div>
+      <div class="opp-num">01</div>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Canal de conteúdo de unboxing no TikTok / YouTube</h3>
+        <p>Unboxing de Mini Brands é um dos formatos mais virais da plataforma. Um canal dedicado pode monetizar via AdSense, afiliados (Amazon, Mercado Livre), parcerias com distribuidores e até venda dos próprios itens abertos. A barreira de entrada é baixíssima: câmera de celular e produto.</p>
+        <div class="opp-tags">
+          <span class="tag">Criação de conteúdo</span>
+          <span class="tag teal">Renda passiva</span>
+          <span class="tag purple">Escalável</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Investimento</strong>R$500–2.000 (estoque inicial)</div>
+          <div class="opp-meta-item"><strong>Monetização</strong>Afiliados + ads</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>1–3 meses</div>
+        </div>
+      </div>
+      <div class="opp-num">02</div>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Marketplace/comunidade de troca entre colecionadores</h3>
+        <p>Criar uma plataforma (pode ser um grupo no WhatsApp/Telegram bem gerido, ou um site simples) focada em troca e compra/venda de itens raros do Mini Brands. Monetização via taxa de transação, acesso premium com guias de avaliação e preços de mercado, ou "lote do dia" exclusivo para membros.</p>
+        <div class="opp-tags">
+          <span class="tag">Comunidade</span>
+          <span class="tag teal">Recorrente</span>
+          <span class="tag blue">Alta retenção</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Investimento</strong>R$0–5.000</div>
+          <div class="opp-meta-item"><strong>Modelo</strong>Freemium / comissão</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>Imediato</div>
+        </div>
+      </div>
+      <div class="opp-num">03</div>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Assinatura de caixas temáticas (box surprise)</h3>
+        <p>Clube de assinatura mensal onde o assinante recebe uma caixa com Mini Brands selecionados (incluindo itens raros garantidos), acessórios para displays e dioramas, e conteúdo exclusivo como guia do colecionador. Modelo testado e lucrativo: Loot Crate, Nerd ao Cubo e similares já provaram a fórmula no Brasil.</p>
+        <div class="opp-tags">
+          <span class="tag">Receita recorrente</span>
+          <span class="tag teal">Escalável</span>
+          <span class="tag gold">Alta LTV</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Ticket</strong>R$99–249/mês</div>
+          <div class="opp-meta-item"><strong>Modelo</strong>Assinatura</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>2–4 meses</div>
+        </div>
+      </div>
+      <div class="opp-num">04</div>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Acessórios e displays para colecionadores</h3>
+        <p>O ecossistema Mini Brands gera demanda por <strong>produtos complementares</strong>: displays acrílicos para exposição, estantes temáticas, kits de organização, fundo de diorama, embalagens para proteção. Esses produtos podem ser fabricados localmente com baixo custo (impressão 3D, MDF, acrílico) e vendidos com margens altas.</p>
+        <div class="opp-tags">
+          <span class="tag">Produto físico</span>
+          <span class="tag teal">Margem alta</span>
+          <span class="tag blue">Nicho específico</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Margem típica</strong>60–150%</div>
+          <div class="opp-meta-item"><strong>Canal</strong>Elo7 / Shopee / Etsy</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>1–2 meses</div>
+        </div>
+      </div>
+      <div class="opp-num">05</div>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Pop-up experiences e eventos de coleta</h3>
+        <p>Eventos presenciais onde colecionadores se encontram para trocar, comprar, abrir cápsulas ao vivo e participar de concursos de diorama. Pode ser realizado em shopping centers, feiras de brinquedos e espaços culturais. Monetização via ingresso, venda de produtos no local e parcerias com marcas. Formato já testado com sucesso pela própria ZURU no exterior.</p>
+        <div class="opp-tags">
+          <span class="tag">Experiência</span>
+          <span class="tag purple">Alto engajamento</span>
+          <span class="tag gold">PR gratuito</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Investimento</strong>R$5.000–30.000</div>
+          <div class="opp-meta-item"><strong>Retorno</strong>Alto por evento</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>2–3 meses</div>
+        </div>
+      </div>
+      <div class="opp-num">06</div>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Serviço de importação facilitada (personal shopper)</h3>
+        <p>Muitos brasileiros querem acesso ao Mini Brands original mas não sabem como importar com segurança. Um serviço de <strong>personal shopper</strong> ou importação consolidada remove essa fricção. Pode ser estruturado como uma micro-importadora ou via plataformas de redirecionamento de encomendas (freight forwarder).</p>
+        <div class="opp-tags">
+          <span class="tag">Serviço</span>
+          <span class="tag teal">Demanda comprovada</span>
+          <span class="tag blue">Baixa concorrência</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Fee médio</strong>15–25% do valor</div>
+          <div class="opp-meta-item"><strong>Canal</strong>Instagram + grupos</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>Imediato</div>
+        </div>
+      </div>
+      <div class="opp-num">07</div>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Consultoria / agência de licenciamento para marcas brasileiras</h3>
+        <p>A ZURU busca ativamente novas marcas para licenciar. Ser o intermediário que conecta <strong>marcas brasileiras</strong> (Havaianas, Guaraná Antarctica, Bauducco, Bob's, Bohemia, etc.) com a ZURU para inclusão em futuras coleções Mini Brands é uma oportunidade estratégica de alto valor. Requer networking e conhecimento do setor, mas o retorno pode ser expressivo.</p>
+        <div class="opp-tags">
+          <span class="tag">B2B</span>
+          <span class="tag purple">Alto valor</span>
+          <span class="tag gold">Longo prazo</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Fee</strong>5–15% do deal</div>
+          <div class="opp-meta-item"><strong>Público</strong>Marcas de consumo</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>6–18 meses</div>
+        </div>
+      </div>
+      <div class="opp-num">08</div>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Mini Brands brasileiro: colecionáveis temáticos nacionais</h3>
+        <p>Criar uma linha <strong>nacional inspirada no modelo</strong> com produtos e marcas genuinamente brasileiras. Pode ser desde uma linha independente (ex: "Mini Feirinha", "Mini Mercadão") até uma parceria com a Candide (distribuidora oficial). A demanda por algo "nosso" em formato miniatura é uma oportunidade real e diferenciada frente ao produto importado.</p>
+        <div class="opp-tags">
+          <span class="tag">Produto próprio</span>
+          <span class="tag teal">Identidade local</span>
+          <span class="tag blue">Sem competição direta</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Investimento</strong>R$50K–500K</div>
+          <div class="opp-meta-item"><strong>Modelo</strong>Marca própria</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>12–24 meses</div>
+        </div>
+      </div>
+      <div class="opp-num">09</div>
+    </div>
+
+    <div class="opp-card">
+      <div class="opp-card-inner">
+        <h3>Automação de conteúdo para nichos de colecionáveis</h3>
+        <p>Construir um sistema automatizado de criação e publicação de conteúdo (via N8N, Make, APIs) para múltiplos perfis temáticos de Mini Brands — guias de raridade, lançamentos, deals, comparações de preço. Monetizar via afiliados, tráfego SEO e parcerias com vendedores. Escalável para outros colecionáveis (Labubu, Pokémon, etc.).</p>
+        <div class="opp-tags">
+          <span class="tag">Automação</span>
+          <span class="tag teal">Escalável</span>
+          <span class="tag purple">Tech</span>
+          <span class="tag green">Múltiplos nichos</span>
+        </div>
+        <div class="opp-meta">
+          <div class="opp-meta-item"><strong>Investimento</strong>R$2.000–15.000</div>
+          <div class="opp-meta-item"><strong>Modelo</strong>Afiliados + ads</div>
+          <div class="opp-meta-item"><strong>Prazo</strong>1–3 meses</div>
+        </div>
+      </div>
+      <div class="opp-num">10</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- 7. PRIORIZAÇÃO -->
+<section>
+  <p class="sec-label">07 — Priorização Estratégica</p>
+  <h2>Por onde começar? Matriz de prioridade</h2>
+  <p>Considerando o momento do hype, o contexto brasileiro e diferentes perfis de investidor, este é o quadrante estratégico recomendado:</p>
+
+  <div class="chart-container">
+    <div class="chart-title">Matriz Esforço × Retorno — Oportunidades Mini Brands Brasil</div>
+    <canvas id="matrizChart" style="height: 350px;"></canvas>
+  </div>
+
+  <div class="callout">
+    <p><strong>Janela crítica:</strong> O hype do Mini Brands no Brasil está no ponto mais quente agora (início de 2026), com demanda reprimida e oferta insuficiente. As oportunidades de baixo esforço e retorno rápido (01, 02, 03, 07) têm uma janela de 6–12 meses antes que o mercado se normalize. As oportunidades estruturais (04, 05, 09) têm retorno mais longo mas posição competitiva mais defensável.</p>
+  </div>
+
+  <h3>Combinação recomendada para diferentes perfis</h3>
+  <table>
+    <thead><tr><th>Perfil</th><th>Combinação sugerida</th><th>Capital inicial</th></tr></thead>
+    <tbody>
+      <tr>
+        <td><strong>Solo / solopreneur</strong></td>
+        <td>Oportunidades 01 + 02 + 03 (revenda + conteúdo + comunidade)</td>
+        <td>R$2.000–10.000</td>
+      </tr>
+      <tr>
+        <td><strong>Pequeno negócio existente</strong></td>
+        <td>Oportunidades 04 + 05 + 06 (box + acessórios + eventos)</td>
+        <td>R$15.000–50.000</td>
+      </tr>
+      <tr>
+        <td><strong>Agência / consultoria</strong></td>
+        <td>Oportunidades 08 + 10 (licenciamento BR + automação de conteúdo)</td>
+        <td>R$5.000–20.000</td>
+      </tr>
+      <tr>
+        <td><strong>Startup / investidor</strong></td>
+        <td>Oportunidade 09 (produto nacional) + 04 (subscription box)</td>
+        <td>R$100.000+</td>
+      </tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 8. CONCLUSÃO -->
+<section>
+  <p class="sec-label">08 — Conclusão</p>
+  <h2>Síntese e próximos passos</h2>
+  <p>O Mini Brands da ZURU representa um dos fenômenos mais consistentes do mercado de brinquedos colecionáveis dos últimos anos — não um pico passageiro, mas uma <strong>categoria com estrutura</strong>: licenças, renovação contínua, comunidade e distribuição global. O Brasil está na fase de aceleração, com demanda alta e oferta estruturada ainda ausente.</p>
+
+  <p>Quem entrar agora — seja como revendedor, criador de conteúdo, importador facilitado ou produtor de acessórios — encontrará uma combinação rara: <strong>hype comprovado, mercado subatendido e baixa concorrência local</strong>. As janelas de oportunidade mais imediatas fecham em 12–18 meses; as estruturais permanecem por 3–5 anos.</p>
+
+  <div class="pillar-grid">
+    <div class="pillar-card" style="border-left: 4px solid var(--accent);">
+      <h4>Próximo passo para revenda</h4>
+      <p>Mapear distribuidores e fornecedores (Candide, importação direta EUA/UK). Abrir conta em Mercado Livre + Shopee. Criar perfil no TikTok/Instagram.</p>
+    </div>
+    <div class="pillar-card" style="border-left: 4px solid var(--teal);">
+      <h4>Próximo passo para conteúdo</h4>
+      <p>Comprar kit inicial (Fill the Fridge + 5 cápsulas). Gravar primeiros unboxings. Postar com hashtags ativas: #minibrands #fillthefridge #minigeladeira.</p>
+    </div>
+    <div class="pillar-card" style="border-left: 4px solid var(--blue);">
+      <h4>Próximo passo para comunidade</h4>
+      <p>Criar grupo no Telegram ou Discord de colecionadores BR. Posicionar como curador, não apenas vendedor. Construir lista antes de monetizar.</p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>Este relatório foi elaborado com base em dados públicos de mercado (Toy Book, Crisp, Circana UK), reportagens brasileiras recentes (IstoÉ Dinheiro, Metrópoles, Midiamax) e análises de comportamento do consumidor em TikTok/e-commerce. <strong>Última atualização: março de 2026.</strong></p>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<div class="report-footer">
+  <div>Relatório Estratégico — Mini Brands ZURU · Março 2026</div>
+  <div>Análise elaborada para fins estratégicos e educacionais</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const isDark = false;
+
+new Chart(document.getElementById('bubbleChart'), {
+  type: 'bubble',
+  data: {
+    datasets: [
+      {
+        label: 'Mini Brands (ZURU)',
+        data: [{ x: 8.5, y: 9.2, r: 28 }],
+        backgroundColor: 'rgba(217,79,30,0.25)',
+        borderColor: '#D94F1E',
+        borderWidth: 2
+      },
+      {
+        label: 'Labubu (Pop Mart)',
+        data: [{ x: 9.0, y: 6.5, r: 22 }],
+        backgroundColor: 'rgba(91,63,160,0.20)',
+        borderColor: '#5B3FA0',
+        borderWidth: 2
+      },
+      {
+        label: 'L.O.L. Surprise!',
+        data: [{ x: 6.0, y: 7.0, r: 18 }],
+        backgroundColor: 'rgba(232,147,26,0.20)',
+        borderColor: '#E8931A',
+        borderWidth: 2
+      },
+      {
+        label: 'Shopkins',
+        data: [{ x: 4.5, y: 5.5, r: 12 }],
+        backgroundColor: 'rgba(26,122,114,0.20)',
+        borderColor: '#1A7A72',
+        borderWidth: 2
+      },
+      {
+        label: 'MGA Miniverse',
+        data: [{ x: 6.8, y: 4.0, r: 10 }],
+        backgroundColor: 'rgba(27,95,168,0.20)',
+        borderColor: '#1B5FA8',
+        borderWidth: 2
+      }
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: {
+        title: { display: true, text: 'Viralidade Social (0–10)', color: '#6B6355', font: { size: 12 } },
+        min: 2, max: 11,
+        ticks: { color: '#6B6355', font: { size: 11 } },
+        grid: { color: 'rgba(60,50,30,0.08)' }
+      },
+      y: {
+        title: { display: true, text: 'Acessibilidade de preço (0–10)', color: '#6B6355', font: { size: 12 } },
+        min: 2, max: 11,
+        ticks: { color: '#6B6355', font: { size: 11 } },
+        grid: { color: 'rgba(60,50,30,0.08)' }
+      }
+    },
+    plugins: {
+      legend: { display: true, labels: { color: '#1C1810', font: { size: 12 }, boxWidth: 12 } },
+      tooltip: {
+        callbacks: {
+          label: function(ctx) {
+            return ctx.dataset.label + ' — Tamanho bolha = relevância de mercado';
+          }
+        }
+      }
+    }
+  }
+});
+
+new Chart(document.getElementById('matrizChart'), {
+  type: 'bubble',
+  data: {
+    datasets: [
+      { label: '01 Revenda',         data: [{ x: 2, y: 8, r: 18 }], backgroundColor: 'rgba(217,79,30,0.25)', borderColor: '#D94F1E', borderWidth: 2 },
+      { label: '02 Conteúdo TikTok', data: [{ x: 2.5, y: 9, r: 16 }], backgroundColor: 'rgba(26,122,114,0.25)', borderColor: '#1A7A72', borderWidth: 2 },
+      { label: '03 Comunidade',       data: [{ x: 1.5, y: 7, r: 14 }], backgroundColor: 'rgba(27,95,168,0.25)', borderColor: '#1B5FA8', borderWidth: 2 },
+      { label: '04 Assinatura Box',   data: [{ x: 5, y: 9, r: 20 }], backgroundColor: 'rgba(91,63,160,0.25)', borderColor: '#5B3FA0', borderWidth: 2 },
+      { label: '05 Acessórios',       data: [{ x: 3, y: 7.5, r: 13 }], backgroundColor: 'rgba(232,147,26,0.25)', borderColor: '#E8931A', borderWidth: 2 },
+      { label: '06 Pop-up Events',    data: [{ x: 6, y: 8, r: 15 }], backgroundColor: 'rgba(184,134,11,0.25)', borderColor: '#B8860B', borderWidth: 2 },
+      { label: '07 Import. Facilitada',data:[{ x: 1.5, y: 6.5, r: 12 }], backgroundColor: 'rgba(42,122,58,0.25)', borderColor: '#2A7A3A', borderWidth: 2 },
+      { label: '08 Licenciamento BR', data: [{ x: 7, y: 10, r: 14 }], backgroundColor: 'rgba(217,79,30,0.15)', borderColor: '#D94F1E', borderWidth: 1.5 },
+      { label: '09 Produto BR',       data: [{ x: 9, y: 10, r: 22 }], backgroundColor: 'rgba(91,63,160,0.15)', borderColor: '#5B3FA0', borderWidth: 1.5 },
+      { label: '10 Automação',        data: [{ x: 3.5, y: 8.5, r: 15 }], backgroundColor: 'rgba(27,95,168,0.15)', borderColor: '#1B5FA8', borderWidth: 1.5 },
+    ]
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    scales: {
+      x: {
+        title: { display: true, text: 'Esforço / Investimento necessário →', color: '#6B6355', font: { size: 12 } },
+        min: 0, max: 11,
+        ticks: { display: false },
+        grid: { color: 'rgba(60,50,30,0.08)' }
+      },
+      y: {
+        title: { display: true, text: '↑ Potencial de Retorno', color: '#6B6355', font: { size: 12 } },
+        min: 4, max: 11,
+        ticks: { display: false },
+        grid: { color: 'rgba(60,50,30,0.08)' }
+      }
+    },
+    plugins: {
+      legend: {
+        display: true,
+        labels: { color: '#1C1810', font: { size: 11 }, boxWidth: 10 },
+        position: 'right'
+      },
+      tooltip: {
+        callbacks: {
+          label: function(ctx) {
+            return ctx.dataset.label;
+          }
+        }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>

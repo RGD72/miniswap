@@ -1,0 +1,25 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(unzip /Users/rgerhard/Claude_Code/MiniSwap/miniswap-mvp.zip -d /Users/rgerhard/Claude_Code/MiniSwap/)",
+      "Bash(npm install:*)",
+      "Bash(npm run:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(pandoc \"/Users/rgerhard/Claude_Code/MiniSwap/MiniSwap_MVP_FillTheFridge.docx\" -o /tmp/miniswap_mvp.md)",
+      "Bash(python3 -c \":*)",
+      "Bash(pandoc MiniSwap_MVP_v2.docx -o /tmp/miniswap_mvp.md)",
+      "Bash(brew list:*)",
+      "Bash(pip3 install:*)",
+      "mcp__6e97972e-8aff-4b90-aa18-23daf58e8e05__list_projects",
+      "mcp__6e97972e-8aff-4b90-aa18-23daf58e8e05__list_tables",
+      "mcp__6e97972e-8aff-4b90-aa18-23daf58e8e05__get_project_url",
+      "mcp__6e97972e-8aff-4b90-aa18-23daf58e8e05__get_publishable_keys",
+      "mcp__6e97972e-8aff-4b90-aa18-23daf58e8e05__apply_migration",
+      "mcp__6e97972e-8aff-4b90-aa18-23daf58e8e05__execute_sql",
+      "Bash(npx next:*)",
+      "Bash(python scripts/office/unpack.py MiniSwap_MVP_v2.docx unpacked_mvp/)",
+      "Bash(pandoc /Users/rgerhard/Claude_Code/MiniSwap/MiniSwap_MVP_v2.docx -o /tmp/miniswap_mvp_v2.md)",
+      "Read(//tmp/**)"
+    ]
+  }
+}

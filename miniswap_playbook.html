@@ -1,0 +1,2037 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MiniSwap — Playbook Completo</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0B0B0F;
+  --surface: #131318;
+  --surface2: #1A1A22;
+  --surface3: #22222D;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.14);
+  --text: #EEEAE0;
+  --muted: #8A8680;
+  --muted2: #5C5A56;
+  --accent: #FF4D2E;
+  --accent2: #FF8C42;
+  --teal: #2ECFBE;
+  --purple: #9B6FFF;
+  --yellow: #FFD449;
+  --green: #3DD68C;
+  --blue: #4A9EFF;
+  --pink: #FF6B9D;
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'Instrument Serif', serif;
+  --font-mono: 'JetBrains Mono', monospace;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-display);
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ─── NOISE OVERLAY ─── */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.4;
+}
+
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 80px 60px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 600px; height: 600px;
+  border-radius: 50%;
+  top: -200px; right: -100px;
+  background: radial-gradient(circle, rgba(255,77,46,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hero-glow2 {
+  position: absolute;
+  width: 400px; height: 400px;
+  border-radius: 50%;
+  bottom: -100px; left: 10%;
+  background: radial-gradient(circle, rgba(155,111,255,0.08) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(255,77,46,0.12);
+  border: 1px solid rgba(255,77,46,0.3);
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 6px 16px;
+  border-radius: 100px;
+  margin-bottom: 36px;
+  width: fit-content;
+}
+.hero-tag::before {
+  content: '';
+  width: 6px; height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s ease-in-out infinite;
+}
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.5;transform:scale(0.8)} }
+
+.hero h1 {
+  font-family: var(--font-display);
+  font-size: clamp(56px, 8vw, 110px);
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.03em;
+  margin-bottom: 32px;
+  position: relative; z-index: 1;
+}
+.hero h1 .line2 {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent2);
+  display: block;
+}
+
+.hero-sub {
+  font-family: var(--font-display);
+  font-size: 17px;
+  color: var(--muted);
+  max-width: 560px;
+  margin-bottom: 52px;
+  font-weight: 400;
+  line-height: 1.7;
+  position: relative; z-index: 1;
+}
+
+.hero-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  position: relative; z-index: 1;
+}
+.pill {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 500;
+  padding: 8px 16px;
+  border-radius: 100px;
+  border: 1px solid var(--border2);
+  color: var(--muted);
+  background: var(--surface);
+}
+.pill.hot { border-color: rgba(255,77,46,0.4); color: var(--accent); background: rgba(255,77,46,0.08); }
+.pill.cool { border-color: rgba(46,207,190,0.4); color: var(--teal); background: rgba(46,207,190,0.08); }
+.pill.purple { border-color: rgba(155,111,255,0.4); color: var(--purple); background: rgba(155,111,255,0.08); }
+
+/* ─── TOC ─── */
+.toc {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 32px 36px;
+  margin: 0 60px 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 6px;
+}
+.toc-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 500;
+  transition: all 0.2s;
+}
+.toc-item:hover { background: var(--surface2); color: var(--text); }
+.toc-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted2);
+  min-width: 24px;
+}
+
+/* ─── LAYOUT ─── */
+.container { max-width: 960px; margin: 0 auto; padding: 0 60px; }
+
+section {
+  padding: 80px 0;
+  position: relative;
+  z-index: 1;
+}
+section + section { border-top: 1px solid var(--border); }
+
+/* ─── SECTION HEADERS ─── */
+.sec-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+.sec-num {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted2);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.sec-tag {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+h2 {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 4vw, 48px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin-bottom: 20px;
+}
+h2 em {
+  font-family: var(--font-body);
+  font-style: italic;
+  font-weight: 400;
+  color: var(--accent2);
+}
+
+h3 {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  margin-top: 36px;
+}
+
+p {
+  font-family: var(--font-display);
+  font-size: 15px;
+  color: var(--muted);
+  margin-bottom: 14px;
+  line-height: 1.75;
+  font-weight: 400;
+}
+p strong { color: var(--text); font-weight: 600; }
+
+/* ─── CALLOUT ─── */
+.callout {
+  background: var(--surface2);
+  border: 1px solid var(--border2);
+  border-left: 3px solid var(--accent);
+  border-radius: 0 12px 12px 0;
+  padding: 18px 22px;
+  margin: 24px 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.callout.teal { border-left-color: var(--teal); }
+.callout.purple { border-left-color: var(--purple); }
+.callout.yellow { border-left-color: var(--yellow); }
+.callout strong { color: var(--text); }
+
+/* ─── CONCEPT CARDS ─── */
+.concept-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin: 28px 0;
+}
+.concept-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  transition: border-color 0.2s;
+}
+.concept-card:hover { border-color: var(--border2); }
+.concept-icon {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--muted2);
+  margin-bottom: 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.concept-icon::before { content: '◆'; color: var(--accent); font-size: 8px; }
+.concept-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+.concept-card p { font-size: 13px; margin: 0; }
+
+/* ─── TECH STACK ─── */
+.stack-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin: 24px 0;
+}
+.stack-item {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.stack-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.stack-item .label { font-size: 13px; font-weight: 500; }
+.stack-item .sub { font-size: 11px; color: var(--muted2); margin-top: 2px; }
+
+/* ─── FLOW ─── */
+.flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 28px 0;
+  position: relative;
+}
+.flow::before {
+  content: '';
+  position: absolute;
+  left: 19px; top: 20px;
+  width: 2px;
+  height: calc(100% - 40px);
+  background: linear-gradient(to bottom, var(--accent), var(--purple));
+  opacity: 0.3;
+}
+.flow-step {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  padding: 20px 0;
+  position: relative;
+}
+.flow-dot {
+  width: 40px; height: 40px;
+  border-radius: 50%;
+  background: var(--surface2);
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  flex-shrink: 0;
+  position: relative; z-index: 1;
+}
+.flow-dot.accent { border-color: var(--accent); color: var(--accent); background: rgba(255,77,46,0.1); }
+.flow-dot.teal { border-color: var(--teal); color: var(--teal); background: rgba(46,207,190,0.1); }
+.flow-dot.purple { border-color: var(--purple); color: var(--purple); background: rgba(155,111,255,0.1); }
+.flow-dot.yellow { border-color: var(--yellow); color: var(--yellow); background: rgba(255,212,73,0.1); }
+.flow-dot.green { border-color: var(--green); color: var(--green); background: rgba(61,214,140,0.1); }
+.flow-content h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; padding-top: 10px; }
+.flow-content p { font-size: 13px; margin: 0; }
+
+/* ─── BADGE ─── */
+.badge {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 100px;
+  letter-spacing: 0.05em;
+}
+.badge.red { background: rgba(255,77,46,0.15); color: #FF7A5C; border: 1px solid rgba(255,77,46,0.25); }
+.badge.teal { background: rgba(46,207,190,0.12); color: var(--teal); border: 1px solid rgba(46,207,190,0.25); }
+.badge.purple { background: rgba(155,111,255,0.12); color: var(--purple); border: 1px solid rgba(155,111,255,0.25); }
+.badge.yellow { background: rgba(255,212,73,0.12); color: var(--yellow); border: 1px solid rgba(255,212,73,0.25); }
+.badge.green { background: rgba(61,214,140,0.12); color: var(--green); border: 1px solid rgba(61,214,140,0.25); }
+.badge.blue { background: rgba(74,158,255,0.12); color: var(--blue); border: 1px solid rgba(74,158,255,0.25); }
+.badge.pink { background: rgba(255,107,157,0.12); color: var(--pink); border: 1px solid rgba(255,107,157,0.25); }
+
+/* ─── MONETIZATION CARDS ─── */
+.mono-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+  margin: 28px 0;
+}
+.mono-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 24px;
+  align-items: start;
+  transition: border-color 0.2s;
+}
+.mono-card:hover { border-color: var(--border2); }
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted2);
+  margin-bottom: 10px;
+  letter-spacing: 0.1em;
+}
+.mono-card h3 {
+  font-size: 18px;
+  margin: 0 0 10px;
+  font-weight: 700;
+}
+.mono-card p { font-size: 13px; margin-bottom: 14px; }
+.mono-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.mono-rev {
+  text-align: right;
+}
+.mono-rev .rev-num {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.mono-rev .rev-label {
+  font-size: 11px;
+  color: var(--muted2);
+  font-family: var(--font-mono);
+}
+.mono-meta {
+  display: flex;
+  gap: 20px;
+  padding-top: 16px;
+  margin-top: 16px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  color: var(--muted2);
+  font-family: var(--font-mono);
+}
+.mono-meta strong { display: block; color: var(--muted); font-size: 12px; font-weight: 500; margin-bottom: 2px; }
+
+/* ─── TABLE ─── */
+.table-wrap { overflow-x: auto; margin: 24px 0; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 500px; }
+th {
+  background: var(--surface2);
+  padding: 10px 16px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--muted2);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+}
+td {
+  padding: 11px 16px;
+  border-bottom: 1px solid var(--border);
+  color: var(--muted);
+  vertical-align: top;
+}
+td strong { color: var(--text); }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: rgba(255,255,255,0.02); }
+
+/* ─── SCREEN MOCKUP ─── */
+.screens-row {
+  display: flex;
+  gap: 16px;
+  margin: 32px 0;
+  overflow-x: auto;
+  padding-bottom: 8px;
+}
+.screen {
+  flex-shrink: 0;
+  width: 200px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+.screen-bar {
+  background: var(--surface3);
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10px;
+  color: var(--muted2);
+  font-family: var(--font-mono);
+  border-bottom: 1px solid var(--border);
+}
+.screen-bar::before { content: '●'; color: var(--accent); font-size: 8px; }
+.screen-body { padding: 14px; }
+.screen-title { font-size: 12px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+.mini-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 8px;
+  background: var(--surface);
+  border-radius: 8px;
+  margin-bottom: 6px;
+  border: 1px solid var(--border);
+}
+.mini-dot { width: 28px; height: 28px; border-radius: 6px; flex-shrink: 0; }
+.mini-info { flex: 1; min-width: 0; }
+.mini-name { font-size: 10px; font-weight: 600; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mini-sub { font-size: 9px; color: var(--muted2); }
+.mini-badge { font-size: 9px; padding: 2px 6px; border-radius: 100px; font-weight: 600; flex-shrink: 0; }
+.match-card {
+  background: var(--surface);
+  border: 1px solid rgba(46,207,190,0.3);
+  border-radius: 12px;
+  padding: 10px;
+  text-align: center;
+}
+.match-num { font-size: 22px; font-weight: 800; color: var(--teal); font-family: var(--font-display); }
+.match-txt { font-size: 9px; color: var(--muted2); margin-top: 2px; }
+.btn-mini {
+  width: 100%;
+  background: var(--accent);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  margin-top: 10px;
+  cursor: pointer;
+  font-family: var(--font-display);
+}
+
+/* ─── PRIVACY BOX ─── */
+.privacy-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.privacy-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 20px;
+}
+.privacy-num {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--muted2);
+  margin-bottom: 10px;
+}
+.privacy-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+.privacy-card p { font-size: 12px; margin: 0; }
+
+/* ─── ROADMAP ─── */
+.roadmap {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 3px;
+  margin: 28px 0;
+}
+.roadmap-phase {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 24px;
+  border-radius: 14px;
+}
+.phase-tag {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.roadmap-phase h4 { font-size: 14px; font-weight: 700; margin-bottom: 12px; }
+.roadmap-phase ul { padding-left: 16px; font-size: 12px; color: var(--muted); }
+.roadmap-phase ul li { margin-bottom: 5px; }
+
+/* ─── KPI TABLE ─── */
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 24px 0;
+}
+.kpi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  text-align: center;
+}
+.kpi-val {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.kpi-label { font-size: 11px; color: var(--muted2); font-family: var(--font-mono); }
+
+/* ─── RISK TABLE ─── */
+.risk-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--border);
+}
+.risk-item:last-child { border-bottom: none; }
+.risk-severity {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.risk-severity.alto { background: rgba(255,77,46,0.15); color: #FF7A5C; }
+.risk-severity.medio { background: rgba(255,212,73,0.12); color: var(--yellow); }
+.risk-severity.baixo { background: rgba(61,214,140,0.12); color: var(--green); }
+.risk-content h5 { font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.risk-content p { font-size: 12px; margin: 0; }
+
+/* ─── FOOTER ─── */
+.playbook-footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 32px 60px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--muted2);
+  font-family: var(--font-mono);
+}
+
+/* ─── DIVIDER ─── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ─── CODE BLOCK ─── */
+.code-block {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--teal);
+  margin: 20px 0;
+  overflow-x: auto;
+  white-space: pre;
+  line-height: 1.8;
+}
+.code-block .comment { color: var(--muted2); }
+.code-block .key { color: var(--purple); }
+.code-block .val { color: var(--yellow); }
+.code-block .str { color: var(--green); }
+
+/* ─── CHART ─── */
+.chart-wrap {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  margin: 24px 0;
+}
+.chart-title {
+  font-size: 12px;
+  color: var(--muted2);
+  font-family: var(--font-mono);
+  margin-bottom: 20px;
+  letter-spacing: 0.05em;
+}
+
+@media (max-width: 640px) {
+  .hero, .container, .toc { padding-left: 24px; padding-right: 24px; }
+  .hero h1 { font-size: 44px; }
+  .toc { margin: 0 24px; }
+  .mono-card { grid-template-columns: 1fr; }
+  .playbook-footer { flex-direction: column; gap: 12px; padding: 24px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══ HERO ═══ -->
+<div class="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+
+  <div class="hero-tag">Playbook Produto · 2026</div>
+
+  <h1>
+    MiniSwap
+    <span class="line2">O app que conecta colecionadores.</span>
+  </h1>
+
+  <p class="hero-sub">
+    Playbook completo para construir um marketplace anônimo de troca de Mini Brands via correio — do conceito ao modelo de negócio e estratégia de monetização.
+  </p>
+
+  <div class="hero-pills">
+    <span class="pill hot">Matchmaking Anônimo</span>
+    <span class="pill cool">Troca por Correio</span>
+    <span class="pill purple">Mini Brands · Colecionáveis</span>
+    <span class="pill">Mobile First</span>
+    <span class="pill">Brasil + Global</span>
+  </div>
+</div>
+
+<!-- ═══ TOC ═══ -->
+<div class="toc">
+  <a href="#conceito" class="toc-item"><span class="toc-num">01</span> Conceito & Visão</a>
+  <a href="#usuario" class="toc-item"><span class="toc-num">02</span> Perfil do Usuário</a>
+  <a href="#funcionalidades" class="toc-item"><span class="toc-num">03</span> Funcionalidades Core</a>
+  <a href="#privacidade" class="toc-item"><span class="toc-num">04</span> Privacidade & Anonimato</a>
+  <a href="#match" class="toc-item"><span class="toc-num">05</span> Motor de Match</a>
+  <a href="#correio" class="toc-item"><span class="toc-num">06</span> Fluxo Postal</a>
+  <a href="#monetizacao" class="toc-item"><span class="toc-num">07</span> Monetização</a>
+  <a href="#tech" class="toc-item"><span class="toc-num">08</span> Stack Técnica</a>
+  <a href="#roadmap" class="toc-item"><span class="toc-num">09</span> Roadmap</a>
+  <a href="#kpis" class="toc-item"><span class="toc-num">10</span> KPIs & Métricas</a>
+  <a href="#riscos" class="toc-item"><span class="toc-num">11</span> Riscos</a>
+  <a href="#projecoes" class="toc-item"><span class="toc-num">12</span> Projeções</a>
+</div>
+
+<div class="container">
+
+<!-- ═══ 01 CONCEITO ═══ -->
+<section id="conceito">
+  <div class="sec-eyebrow">
+    <span class="sec-num">01</span>
+    <span class="sec-tag" style="color:var(--accent)">Conceito & Visão</span>
+  </div>
+  <h2>O que é o <em>MiniSwap?</em></h2>
+
+  <p>O <strong>MiniSwap</strong> é um aplicativo mobile de troca anônima de colecionáveis — inicialmente focado em <strong>Mini Brands (ZURU)</strong> e expansível para qualquer categoria de blind box (Labubu, Pokémon, Hot Wheels, Shopkins). Os usuários cadastram itens que possuem e querem trocar, e itens que desejam, e o app faz o <strong>match automático</strong> entre pares complementares.</p>
+
+  <p>Todo contato entre usuários acontece dentro do app. A troca física dos itens é feita <strong>exclusivamente via envio postal</strong>. Não há encontros pessoais, não há revelação de identidade real — apenas o apelido ("@handle"), a coleção e o endereço de entrega (que é processado pelo sistema, nunca revelado ao outro usuário).</p>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-icon">Problema</div>
+      <h4>Itens duplicados & itens faltando</h4>
+      <p>Todo colecionador de blind box acumula duplicatas de itens comuns enquanto busca desesperadamente itens raros. Não existe um canal estruturado de troca no Brasil.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">Solução</div>
+      <h4>Match automático entre opostos</h4>
+      <p>Quem tem o que você quer pode querer o que você tem. O MiniSwap identifica esses pares e facilita a troca sem exposição pessoal.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">Diferencial</div>
+      <h4>Anonimato total + correio</h4>
+      <p>Zero encontros. Zero exposição de identidade. Segurança máxima para colecionadores de todas as idades — inclusive menores com permissão parental.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">Expansão</div>
+      <h4>Ecossistema de colecionáveis</h4>
+      <p>Começa com Mini Brands, escala para qualquer categoria com catálogo estruturado: Labubu, Pokémon, Hot Wheels Treasure Hunt, Lorcana, etc.</p>
+    </div>
+  </div>
+
+  <div class="callout teal">
+    <strong>Insight estratégico:</strong> O mercado de blind boxes brasileiro está em explosão (2025–26) e não existe nenhuma plataforma dedicada a troca estruturada. O MiniSwap entra como <strong>infraestrutura de comunidade</strong>, não apenas como marketplace — o que cria rede de efeitos (mais usuários = mais matches = mais valor).
+  </div>
+</section>
+
+<!-- ═══ 02 USUÁRIO ═══ -->
+<section id="usuario">
+  <div class="sec-eyebrow">
+    <span class="sec-num">02</span>
+    <span class="sec-tag" style="color:var(--teal)">Perfil do Usuário</span>
+  </div>
+  <h2>Quem usa o <em>MiniSwap?</em></h2>
+
+  <p>O app atende três perfis primários, com necessidades e comportamentos distintos. Entender cada persona é fundamental para decisões de produto e monetização.</p>
+
+  <div class="concept-grid">
+    <div class="concept-card" style="border-top: 3px solid var(--accent);">
+      <div class="concept-icon">Persona 01</div>
+      <h4>A Colecionadora Adulta (25–40 anos)</h4>
+      <p><strong style="color:var(--text)">Perfil:</strong> Mulher, 28–38 anos, descobriu Mini Brands pelo TikTok. Compra regularmente, acumula duplicatas, faz unboxing. Tem renda própria e disposição para gastar em assinatura premium.</p>
+      <p><strong style="color:var(--text)">Dor:</strong> 5 geladeiras e ainda sem os ovos. Comprou 30 cápsulas tentando fechar a coleção.</p>
+      <p style="margin-top:8px"><span class="badge teal">Alta LTV</span> <span class="badge purple">Influenciadora</span></p>
+    </div>
+    <div class="concept-card" style="border-top: 3px solid var(--teal);">
+      <div class="concept-icon">Persona 02</div>
+      <h4>O Jovem Colecionador (12–22 anos)</h4>
+      <p><strong style="color:var(--text)">Perfil:</strong> Adolescente ou jovem adulto, consumidor heavy de TikTok e YouTube. Orçamento limitado — precisa de troca, não de compra.</p>
+      <p><strong style="color:var(--text)">Dor:</strong> Quer itens raros mas não pode comprar 50 cápsulas. Troca é a solução econômica.</p>
+      <p style="margin-top:8px"><span class="badge red">Viral</span> <span class="badge yellow">Engajamento</span></p>
+    </div>
+    <div class="concept-card" style="border-top: 3px solid var(--purple);">
+      <div class="concept-icon">Persona 03</div>
+      <h4>O Revendedor / Trader (18–45 anos)</h4>
+      <p><strong style="color:var(--text)">Perfil:</strong> Compra em volume para vender ou trocar itens raros. Usa plataformas como Mercado Livre mas quer um canal especializado de mais confiança.</p>
+      <p><strong style="color:var(--text)">Dor:</strong> Difícil encontrar compradores para itens raros específicos. Quer público qualificado.</p>
+      <p style="margin-top:8px"><span class="badge blue">Volume</span> <span class="badge green">B2C</span></p>
+    </div>
+  </div>
+
+  <h3>Jornada de cadastro</h3>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-dot accent">01</div>
+      <div class="flow-content">
+        <h4>Download e criação de conta</h4>
+        <p>Email ou login social (Google/Apple). Criação de <strong>@handle anônimo</strong> — nunca nome real exibido publicamente. Usuários menores de 18 precisam de aceite parental (checkbox + email de responsável).</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot teal">02</div>
+      <div class="flow-content">
+        <h4>Verificação de endereço postal</h4>
+        <p>O usuário cadastra seu CEP e endereço completo <strong>uma única vez</strong>. O endereço fica criptografado no backend e nunca é visível para outros usuários. Apenas o sistema de logística o utiliza.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot purple">03</div>
+      <div class="flow-content">
+        <h4>Montagem do inventário ("Tenho para trocar")</h4>
+        <p>O usuário seleciona itens que possui para troca a partir do catálogo oficial do app. Pode adicionar fotos para validar condição. Cada item recebe um <strong>estado</strong>: Novo, Usado Bom, Incompleto.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot yellow">04</div>
+      <div class="flow-content">
+        <h4>Wishlist ("Quero conseguir")</h4>
+        <p>O usuário seleciona itens desejados e pode marcá-los com <strong>prioridade</strong> (★ Desejo Muito / ★★ Preciso Fechar Coleção / ★★★ Pagaria Frete Duplo). Essa sinalização de intensidade melhora a qualidade do match.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot green">05</div>
+      <div class="flow-content">
+        <h4>Perfil ativo</h4>
+        <p>Perfil pronto para receber sugestões de match. O app começa a rodar o algoritmo. Se houver match disponível, uma notificação é enviada em até 24h.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 03 FUNCIONALIDADES ═══ -->
+<section id="funcionalidades">
+  <div class="sec-eyebrow">
+    <span class="sec-num">03</span>
+    <span class="sec-tag" style="color:var(--purple)">Funcionalidades Core</span>
+  </div>
+  <h2>O que o app <em>faz?</em></h2>
+
+  <h3>Telas principais — wireframe conceitual</h3>
+
+  <div class="screens-row">
+    <!-- Tela 1: Home/Feed -->
+    <div class="screen">
+      <div class="screen-bar">Home</div>
+      <div class="screen-body">
+        <div class="screen-title">Seus matches</div>
+        <div class="match-card">
+          <div class="match-num">3</div>
+          <div class="match-txt">novos matches hoje</div>
+        </div>
+        <div style="height:10px"></div>
+        <div class="screen-title" style="font-size:11px;color:var(--muted2);margin-bottom:8px">SUGERIDOS</div>
+        <div class="mini-item">
+          <div class="mini-dot" style="background:linear-gradient(135deg,#FF4D2E,#FF8C42)"></div>
+          <div class="mini-info">
+            <div class="mini-name">Fill the Fridge</div>
+            <div class="mini-sub">@coletora_sp</div>
+          </div>
+          <div class="mini-badge" style="background:rgba(61,214,140,0.15);color:var(--green)">Match!</div>
+        </div>
+        <div class="mini-item">
+          <div class="mini-dot" style="background:linear-gradient(135deg,#9B6FFF,#4A9EFF)"></div>
+          <div class="mini-info">
+            <div class="mini-name">Disney Series 3</div>
+            <div class="mini-sub">@mini_vicia</div>
+          </div>
+          <div class="mini-badge" style="background:rgba(255,212,73,0.15);color:var(--yellow)">Parcial</div>
+        </div>
+        <button class="btn-mini">Ver todos</button>
+      </div>
+    </div>
+
+    <!-- Tela 2: Inventário -->
+    <div class="screen">
+      <div class="screen-bar">Minha coleção</div>
+      <div class="screen-body">
+        <div class="screen-title">Tenho para trocar</div>
+        <div class="mini-item">
+          <div class="mini-dot" style="background:#2ECFBE"></div>
+          <div class="mini-info">
+            <div class="mini-name">Ketchup Heinz mini</div>
+            <div class="mini-sub">Série 1 · Novo</div>
+          </div>
+          <div class="mini-badge" style="background:rgba(255,77,46,0.15);color:var(--accent)">x3</div>
+        </div>
+        <div class="mini-item">
+          <div class="mini-dot" style="background:#FFD449"></div>
+          <div class="mini-info">
+            <div class="mini-name">Oreo mini</div>
+            <div class="mini-sub">Série 2 · Novo</div>
+          </div>
+          <div class="mini-badge" style="background:rgba(255,77,46,0.15);color:var(--accent)">x2</div>
+        </div>
+        <div class="mini-item">
+          <div class="mini-dot" style="background:#9B6FFF"></div>
+          <div class="mini-info">
+            <div class="mini-name">Nutella mini</div>
+            <div class="mini-sub">Série 1 · Bom</div>
+          </div>
+          <div class="mini-badge" style="background:rgba(255,77,46,0.15);color:var(--accent)">x1</div>
+        </div>
+        <button class="btn-mini" style="background:var(--surface3);color:var(--text);border:1px solid var(--border2)">+ Adicionar</button>
+      </div>
+    </div>
+
+    <!-- Tela 3: Match -->
+    <div class="screen">
+      <div class="screen-bar">Match encontrado!</div>
+      <div class="screen-body">
+        <div style="text-align:center;padding:8px 0">
+          <div style="font-size:22px;font-weight:800;color:var(--teal)">✓ Match!</div>
+          <div style="font-size:10px;color:var(--muted2);margin-top:4px">@collector_rj tem o que você quer</div>
+        </div>
+        <div class="mini-item" style="border-color:rgba(46,207,190,0.3)">
+          <div class="mini-dot" style="background:#3DD68C"></div>
+          <div class="mini-info">
+            <div class="mini-name">Ovo Fridge</div>
+            <div class="mini-sub">você quer ← ela tem</div>
+          </div>
+        </div>
+        <div style="text-align:center;font-size:10px;color:var(--muted2);margin:8px 0">↕</div>
+        <div class="mini-item" style="border-color:rgba(255,77,46,0.3)">
+          <div class="mini-dot" style="background:#FF4D2E"></div>
+          <div class="mini-info">
+            <div class="mini-name">Ketchup mini</div>
+            <div class="mini-sub">você tem → ela quer</div>
+          </div>
+        </div>
+        <button class="btn-mini">Aceitar troca</button>
+        <button class="btn-mini" style="background:transparent;color:var(--muted);border:1px solid var(--border);margin-top:6px">Ver outro match</button>
+      </div>
+    </div>
+
+    <!-- Tela 4: Acompanhar envio -->
+    <div class="screen">
+      <div class="screen-bar">Rastreamento</div>
+      <div class="screen-body">
+        <div class="screen-title">Troca #A8F2</div>
+        <div style="font-size:10px;color:var(--muted2);margin-bottom:12px">Com @collector_rj</div>
+        <div style="font-size:10px;font-weight:600;color:var(--teal);margin-bottom:10px">SEU ENVIO</div>
+        <div class="mini-item" style="border-color:rgba(61,214,140,0.3)">
+          <div class="mini-dot" style="background:#3DD68C;width:10px;height:10px;border-radius:50%;margin:9px 4px"></div>
+          <div class="mini-info">
+            <div class="mini-name">Postado ✓</div>
+            <div class="mini-sub">Obj: AA123456789BR</div>
+          </div>
+        </div>
+        <div style="font-size:10px;font-weight:600;color:var(--yellow);margin:10px 0 8px">RECEBENDO</div>
+        <div class="mini-item" style="border-color:rgba(255,212,73,0.3)">
+          <div class="mini-dot" style="background:#FFD449;width:10px;height:10px;border-radius:50%;margin:9px 4px"></div>
+          <div class="mini-info">
+            <div class="mini-name">Em trânsito…</div>
+            <div class="mini-sub">Prev: 5–8 dias</div>
+          </div>
+        </div>
+        <button class="btn-mini" style="background:transparent;color:var(--green);border:1px solid rgba(61,214,140,0.4);margin-top:8px">Confirmar recebimento</button>
+      </div>
+    </div>
+  </div>
+
+  <h3>Funcionalidades detalhadas</h3>
+
+  <div class="concept-grid">
+    <div class="concept-card">
+      <div class="concept-icon">Catálogo</div>
+      <h4>Base de dados de miniaturas</h4>
+      <p>Catálogo completo de todos os Mini Brands por série, com imagens oficiais, rarity tier (comum, incomum, raro, ultra-raro) e valor de mercado estimado. Base expansível para outras categorias.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">Inventário</div>
+      <h4>Gestão de coleção</h4>
+      <p>Usuário cadastra itens que tem (duplicatas para troca) e itens que quer. Pode adicionar fotos próprias para atestar condição. Sistema de múltiplas quantidades (tenho 3x Heinz).</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">Chat</div>
+      <h4>Mensagens anônimas</h4>
+      <p>Chat interno anonimizado entre usuários com match aprovado. Apenas para combinar detalhes da troca. Sem dados pessoais, sem links externos, sem pedido de contato fora do app.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">Reputação</div>
+      <h4>Score de confiança</h4>
+      <p>Sistema de reputação baseado em trocas completadas, confirmações de recebimento e avaliações anônimas. Badge "Trocador Confiável" após 5 trocas bem-sucedidas.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">Proteção</div>
+      <h4>Fundo de Garantia</h4>
+      <p>Opção paga de proteção: se o item não chegar ou chegar danificado, o app reembolsa parcialmente com créditos. Financiado por taxa sobre trocas protegidas.</p>
+    </div>
+    <div class="concept-card">
+      <div class="concept-icon">Social</div>
+      <h4>Showcase & wishlist pública</h4>
+      <p>O usuário pode tornar sua wishlist pública (sem revelar identidade real) para que fãs encontrem seu perfil organicamente. Funcionalidade de "seguir wishlist" de outros usuários anônimos.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 04 PRIVACIDADE ═══ -->
+<section id="privacidade">
+  <div class="sec-eyebrow">
+    <span class="sec-num">04</span>
+    <span class="sec-tag" style="color:var(--yellow)">Privacidade & Anonimato</span>
+  </div>
+  <h2>Privacidade como <em>produto</em></h2>
+
+  <p>O anonimato não é uma feature — é a <strong>proposta de valor central</strong> do MiniSwap. O design de privacidade deve ser robusto o suficiente para proteger usuários de todas as idades e, ao mesmo tempo, viabilizar a logística postal.</p>
+
+  <div class="privacy-grid">
+    <div class="privacy-card">
+      <div class="privacy-num">CAMADA 01</div>
+      <h4>Identidade pública</h4>
+      <p>Apenas o @handle (apelido escolhido) é visível para outros usuários. Nenhum nome real, foto de rosto, cidade, ou dado pessoal é exposto.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="privacy-num">CAMADA 02</div>
+      <h4>Endereço postal</h4>
+      <p>O endereço completo fica criptografado no banco de dados. Só é acessado pelo sistema de geração de etiqueta postal — nunca revelado ao usuário destino.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="privacy-num">CAMADA 03</div>
+      <h4>Etiqueta gerenciada</h4>
+      <p>O app gera a etiqueta postal com o endereço do destinatário diretamente para impressão. O remetente imprime e cola sem nunca ver o endereço completo do outro lado.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="privacy-num">CAMADA 04</div>
+      <h4>Comunicação isolada</h4>
+      <p>O chat interno é moderado por IA para detectar e bloquear tentativas de troca de dados pessoais (emails, telefones, endereços). Qualquer tentativa gera alerta.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="privacy-num">CAMADA 05</div>
+      <h4>Proteção de menores</h4>
+      <p>Usuários com menos de 18 anos têm contas com flag especial. Comunicação limitada. Conteúdo moderado. Email de responsável cadastrado recebe alertas de trocas.</p>
+    </div>
+    <div class="privacy-card">
+      <div class="privacy-num">CAMADA 06</div>
+      <h4>LGPD compliance</h4>
+      <p>Dados armazenados apenas pelo tempo necessário. Usuário pode solicitar exclusão total. DPO (encarregado) nomeado. Relatório de impacto à privacidade (RIPD) elaborado no lançamento.</p>
+    </div>
+  </div>
+
+  <div class="callout yellow">
+    <strong>Como funciona a etiqueta sem revelar endereços?</strong> O sistema funciona como um relay postal. O usuário A vê apenas "Etiqueta gerada — imprima e cole na caixa". O backend preenche o endereço de B automaticamente no PDF de etiqueta. B nunca vê o endereço de A antes de imprimir sua própria etiqueta. Nenhum lado sabe onde o outro mora.
+  </div>
+
+  <h3>Moderação e segurança</h3>
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-dot accent">M1</div>
+      <div class="flow-content">
+        <h4>Moderação de chat por IA</h4>
+        <p>Modelo de linguagem treinado para detectar compartilhamento de dados pessoais, links externos, linguagem imprópria e golpes comuns em plataformas de troca (ex: "me manda primeiro e depois eu te mando").</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot teal">M2</div>
+      <div class="flow-content">
+        <h4>Sistema de denúncia</h4>
+        <p>Qualquer usuário pode denunciar um match por comportamento suspeito. 3 denúncias confirmadas = suspensão temporária automática. Revisão humana em casos graves.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot purple">M3</div>
+      <div class="flow-content">
+        <h4>Score de risco por perfil</h4>
+        <p>Novos usuários começam com score baixo. Trocas completadas, avaliações positivas e tempo de conta elevam o score. Usuários com score baixo têm matches limitados com usuários de alta reputação.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot yellow">M4</div>
+      <div class="flow-content">
+        <h4>Confirmação de recebimento obrigatória</h4>
+        <p>Ambos os lados devem confirmar o recebimento no app. O score de reputação só é atualizado após ambas as confirmações. Divergências abrem um "caso" para mediação.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 05 MATCH ═══ -->
+<section id="match">
+  <div class="sec-eyebrow">
+    <span class="sec-num">05</span>
+    <span class="sec-tag" style="color:var(--teal)">Motor de Match</span>
+  </div>
+  <h2>O algoritmo de <em>matching</em></h2>
+
+  <p>O coração do MiniSwap é o motor de match. Ele precisa ser sofisticado o suficiente para sugerir trocas de alto valor percebido, mas simples o suficiente para operar com poucos usuários no início. A arquitetura é em camadas.</p>
+
+  <div class="code-block"><span class="comment">// Pseudocódigo do algoritmo de match — v1.0</span>
+
+<span class="key">function</span> <span class="val">calcularScore</span>(userA, userB) {
+  <span class="comment">// 1. Verificação de complementaridade básica</span>
+  itemsQueATemEBQuer = intersecção(A.inventário, B.wishlist)
+  itemsQueBTemEAQuer = intersecção(B.inventário, A.wishlist)
+  
+  <span class="key">if</span> (itemsQueATemEBQuer.length === <span class="val">0</span>) <span class="key">return</span> <span class="val">0</span>
+  <span class="key">if</span> (itemsQueBTemEAQuer.length === <span class="val">0</span>) <span class="key">return</span> <span class="val">0</span>
+
+  <span class="comment">// 2. Score base de complementaridade</span>
+  scoreBase = (itemsQueATemEBQuer.length + itemsQueBTemEAQuer.length) * <span class="val">10</span>
+
+  <span class="comment">// 3. Bônus por raridade dos itens</span>
+  bonusRaridade = somaRarity(itemsQueATemEBQuer) + somaRarity(itemsQueBTemEAQuer)
+
+  <span class="comment">// 4. Bônus por intensidade de desejo (prioridade ★★★)</span>
+  bonusPrioridade = A.wishlist.prioridade_alta * <span class="val">15</span> + B.wishlist.prioridade_alta * <span class="val">15</span>
+
+  <span class="comment">// 5. Bônus por reputação dos usuários</span>
+  bonusReputacao = (A.trustScore + B.trustScore) / <span class="val">2</span> * <span class="val">5</span>
+
+  <span class="comment">// 6. Ajuste por proximidade geográfica (CEP, sem revelar endereço)</span>
+  ajusteRegional = A.estado === B.estado ? <span class="val">10</span> : <span class="val">0</span>
+
+  <span class="key">return</span> scoreBase + bonusRaridade + bonusPrioridade + bonusReputacao + ajusteRegional
+}</div>
+
+  <h3>Tipos de match</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Tipo</th><th>Descrição</th><th>Score mínimo</th><th>Notificação</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><span class="badge green">Match Perfeito</span></td>
+          <td>A tem exatamente o que B quer E B tem exatamente o que A quer — 1:1</td>
+          <td>80+</td>
+          <td>Push imediato + destaque no feed</td>
+        </tr>
+        <tr>
+          <td><span class="badge teal">Match Parcial</span></td>
+          <td>A tem parte do que B quer, B tem parte do que A quer — troca múltipla</td>
+          <td>50–79</td>
+          <td>Push diário consolidado</td>
+        </tr>
+        <tr>
+          <td><span class="badge yellow">Match de Raridade</span></td>
+          <td>A tem item ultra-raro que B precisa; troca assimétrica (1 raro por 3 comuns)</td>
+          <td>40+</td>
+          <td>Sugestão semanal</td>
+        </tr>
+        <tr>
+          <td><span class="badge purple">Match de Cadeia</span></td>
+          <td>A → B → C → A: troca trilateral onde os 3 saem ganhando</td>
+          <td>60+</td>
+          <td>Feature premium — notificação especial</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout purple">
+    <strong>Match de Cadeia (Chain Match):</strong> Feature diferenciadora premium. Quando não existe par 1:1, o algoritmo busca triângulos — A tem o que B quer, B tem o que C quer, C tem o que A quer. Os três enviam simultaneamente. Esta feature estará disponível apenas para usuários <strong>Premium</strong> e é um dos principais motivadores de upgrade.
+  </div>
+</section>
+
+<!-- ═══ 06 CORREIO ═══ -->
+<section id="correio">
+  <div class="sec-eyebrow">
+    <span class="sec-num">06</span>
+    <span class="sec-tag" style="color:var(--green)">Fluxo Postal</span>
+  </div>
+  <h2>O processo de <em>troca por correio</em></h2>
+
+  <p>A troca postal é o momento de maior fricção — e também de maior potencial de satisfação. O app deve tornar esse processo o mais simples e seguro possível, mantendo o anonimato e garantindo rastreabilidade.</p>
+
+  <div class="flow">
+    <div class="flow-step">
+      <div class="flow-dot accent">P1</div>
+      <div class="flow-content">
+        <h4>Match aceito — início da troca</h4>
+        <p>Ambos os usuários confirmam a troca no app. A partir deste momento, a troca recebe um <strong>ID único</strong> (ex: #A8F2) e ambos têm 48h para postar o item. O app envia lembretes automáticos.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot teal">P2</div>
+      <div class="flow-content">
+        <h4>Geração da etiqueta postal</h4>
+        <p>O app gera automaticamente a etiqueta com código de rastreamento dos Correios (SEDEX ou PAC). O remetente faz o download, imprime em papel A4, recorta e cola na embalagem. O endereço do destinatário é preenchido automaticamente — nunca visível para o remetente.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot purple">P3</div>
+      <div class="flow-content">
+        <h4>Embalagem recomendada</h4>
+        <p>O app exibe guia visual de como embalar corretamente cada tipo de item (miniatura solta, em blister, geladeira, cápsula). Usuários Premium recebem embalagens personalizadas MiniSwap. Parceria com Correios para franqueios pré-pagos na categoria "amostras".</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot yellow">P4</div>
+      <div class="flow-content">
+        <h4>Rastreamento integrado</h4>
+        <p>O código de rastreamento é inserido no app e as atualizações dos Correios são sincronizadas automaticamente. Ambos os lados veem o status do envio sem acessar sites externos. Integração via API dos Correios.</p>
+      </div>
+    </div>
+    <div class="flow-step">
+      <div class="flow-dot green">P5</div>
+      <div class="flow-content">
+        <h4>Confirmação de recebimento</h4>
+        <p>Ao receber, o usuário confirma no app e dá uma avaliação anônima (1–5 estrelas + item condizente com o cadastro: sim/não). Apenas após a confirmação de ambos os lados o score de reputação é atualizado e a troca é marcada como concluída.</p>
+      </div>
+    </div>
+  </div>
+
+  <h3>Logística e parceiros</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Serviço</th><th>Modal</th><th>Prazo médio BR</th><th>Custo médio</th><th>Integração</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Correios PAC</strong></td>
+          <td>Terrestre</td>
+          <td>5–15 dias úteis</td>
+          <td>R$ 18–35</td>
+          <td>API oficial + etiqueta</td>
+        </tr>
+        <tr>
+          <td><strong>Correios SEDEX</strong></td>
+          <td>Aéreo</td>
+          <td>1–5 dias úteis</td>
+          <td>R$ 35–80</td>
+          <td>API oficial + etiqueta</td>
+        </tr>
+        <tr>
+          <td><strong>Jadlog .com</strong></td>
+          <td>Rodoviário</td>
+          <td>3–7 dias úteis</td>
+          <td>R$ 20–45</td>
+          <td>API parceiro</td>
+        </tr>
+        <tr>
+          <td><strong>Melhor Envio</strong></td>
+          <td>Multi-carrier</td>
+          <td>Variável</td>
+          <td>R$ 15–40</td>
+          <td>SDK disponível</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="callout teal">
+    <strong>Frete compartilhado:</strong> Feature premium onde o app negocia fretes em volume com Correios / Jadlog e oferece para o usuário a um preço intermediário, ficando com a diferença. Com 10.000 trocas/mês, o desconto negociado pode ser de 20–35%, criando uma fonte de receita adicional.
+  </div>
+</section>
+
+<!-- ═══ 07 MONETIZAÇÃO ═══ -->
+<section id="monetizacao">
+  <div class="sec-eyebrow">
+    <span class="sec-num">07</span>
+    <span class="sec-tag" style="color:var(--accent)">Monetização</span>
+  </div>
+  <h2>Como o MiniSwap <em>ganha dinheiro</em></h2>
+
+  <p>O modelo de monetização do MiniSwap é em camadas — combinando receita recorrente (assinatura) com receitas transacionais e de serviços. Nenhuma camada depende de publicidade, preservando a experiência do usuário.</p>
+
+  <div class="mono-grid">
+
+    <div class="mono-card">
+      <div class="mono-card-inner">
+        <div class="mono-label">RECEITA 01 · RECORRENTE</div>
+        <h3>Assinatura Premium "MiniSwap Pro"</h3>
+        <p>Plano mensal ou anual que desbloqueia funcionalidades exclusivas. É o motor principal de receita recorrente e o principal incentivo para usuários ativos.</p>
+        <div style="margin:16px 0">
+          <strong style="font-size:13px;color:var(--text)">O que inclui:</strong>
+          <ul style="margin-top:8px;padding-left:20px;font-size:13px;color:var(--muted);line-height:1.8">
+            <li>Matches ilimitados (free tem até 3 matches ativos)</li>
+            <li>Chain Match (trocas trilaterais)</li>
+            <li>Match de Raridade prioritário</li>
+            <li>Badge verificado no perfil</li>
+            <li>Histórico completo de trocas (free: últimas 5)</li>
+            <li>Notificações de novos itens no catálogo (antes de outros)</li>
+            <li>Embalagens personalizadas MiniSwap (3/mês)</li>
+            <li>Desconto de 15% no frete integrado</li>
+          </ul>
+        </div>
+        <div class="mono-tags">
+          <span class="badge green">Recorrente</span>
+          <span class="badge blue">Alta retenção</span>
+          <span class="badge purple">Core feature</span>
+        </div>
+        <div class="mono-meta">
+          <div><strong>Preço mensal</strong>R$ 19,90/mês</div>
+          <div><strong>Preço anual</strong>R$ 159,90/ano (−33%)</div>
+          <div><strong>Meta ano 1</strong>15% dos usuários ativos</div>
+        </div>
+      </div>
+      <div class="mono-rev">
+        <div class="rev-num" style="color:var(--green)">R$19</div>
+        <div class="rev-label">por usuário/mês</div>
+      </div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-card-inner">
+        <div class="mono-label">RECEITA 02 · TRANSACIONAL</div>
+        <h3>Taxa de Troca Garantida (TTG)</h3>
+        <p>Taxa opcional paga pelo usuário para ativar a <strong>"Proteção de Troca"</strong>. Se o item não chegar em até 20 dias úteis ou chegar danificado (comprovado com foto), o app reembolsa até R$50 em créditos MiniSwap. A taxa é cobrada de ambos os lados que optam pela proteção.</p>
+        <div class="mono-tags">
+          <span class="badge red">Transacional</span>
+          <span class="badge yellow">Confiança</span>
+          <span class="badge teal">Seguro</span>
+        </div>
+        <div class="mono-meta">
+          <div><strong>Valor da taxa</strong>R$ 4,90 por troca/lado</div>
+          <div><strong>Conversão esperada</strong>30–40% das trocas</div>
+          <div><strong>Margem bruta</strong>~70% (após sinistros)</div>
+        </div>
+      </div>
+      <div class="mono-rev">
+        <div class="rev-num" style="color:var(--accent2)">R$4,9</div>
+        <div class="rev-label">por proteção</div>
+      </div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-card-inner">
+        <div class="mono-label">RECEITA 03 · LOGÍSTICA</div>
+        <h3>Frete Integrado com Margem</h3>
+        <p>O MiniSwap compra fretes em volume a preço de atacado via API (Melhor Envio, Jadlog, Correios contrato) e revende ao usuário com margem de 15–25%. O usuário paga no app, etiqueta é gerada instantaneamente — sem precisar ir ao site dos Correios. A conveniência justifica o preço ligeiramente acima do balcão.</p>
+        <div class="mono-tags">
+          <span class="badge teal">Logística</span>
+          <span class="badge blue">Conveniência</span>
+          <span class="badge green">Escalável</span>
+        </div>
+        <div class="mono-meta">
+          <div><strong>Margem por envio</strong>R$ 4–12</div>
+          <div><strong>Volume necessário</strong>5.000+ envios/mês</div>
+          <div><strong>Break-even</strong>Mês 8–12</div>
+        </div>
+      </div>
+      <div class="mono-rev">
+        <div class="rev-num" style="color:var(--teal)">R$8</div>
+        <div class="rev-label">margem/envio</div>
+      </div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-card-inner">
+        <div class="mono-label">RECEITA 04 · VIRTUAL</div>
+        <h3>MiniCoins — Moeda Virtual Interna</h3>
+        <p>Moeda virtual do app usada para desbloquear funcionalidades extras, boost no algoritmo de match e acessórios digitais para o perfil. Usuários ganham MiniCoins completando trocas (incentivo de comportamento). Podem comprar pacotes adicionais. Cria um loop de engajamento e monetização sem paywall agressivo.</p>
+        <div style="margin:12px 0;font-size:13px;color:var(--muted)">
+          <strong style="color:var(--text)">Usos dos MiniCoins:</strong> Boost de match (aparecer no topo das sugestões) · Destaque de item na wishlist · Avatar premium · Embalagem digital colecionável · Acesso a eventos sazonais (Halloween Drop, Natal etc.)
+        </div>
+        <div class="mono-tags">
+          <span class="badge purple">Gamificação</span>
+          <span class="badge yellow">Engajamento</span>
+          <span class="badge pink">Viral</span>
+        </div>
+        <div class="mono-meta">
+          <div><strong>Pacote inicial</strong>R$ 9,90 (100 coins)</div>
+          <div><strong>Pacote popular</strong>R$ 24,90 (300 coins)</div>
+          <div><strong>Pacote whale</strong>R$ 79,90 (1.200 coins)</div>
+        </div>
+      </div>
+      <div class="mono-rev">
+        <div class="rev-num" style="color:var(--purple)">R$25</div>
+        <div class="rev-label">ticket médio</div>
+      </div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-card-inner">
+        <div class="mono-label">RECEITA 05 · B2B</div>
+        <h3>Parcerias com Distribuidores e Marcas</h3>
+        <p>Distribuidores oficiais (Candide, lojas de brinquedos) pagam para ter presença no app como <strong>"Loja Oficial"</strong> — com badge verificado, aparição no catálogo como "disponível para compra" quando o item não tem troca disponível, e notificações push de reposição de estoque para usuários com aquele item na wishlist. Não é publicidade — é integração de canal de venda.</p>
+        <div class="mono-tags">
+          <span class="badge blue">B2B</span>
+          <span class="badge green">Parceria</span>
+          <span class="badge teal">Performance</span>
+        </div>
+        <div class="mono-meta">
+          <div><strong>Modelo</strong>Mensalidade + CPC</div>
+          <div><strong>Fee mensal</strong>R$ 990–4.900</div>
+          <div><strong>Comissão</strong>5–8% por venda</div>
+        </div>
+      </div>
+      <div class="mono-rev">
+        <div class="rev-num" style="color:var(--blue)">R$2K</div>
+        <div class="rev-label">por parceiro/mês</div>
+      </div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-card-inner">
+        <div class="mono-label">RECEITA 06 · DADOS</div>
+        <h3>MiniSwap Insights — Relatórios de Mercado</h3>
+        <p>A plataforma acumula dados únicos sobre demanda por item, raridade percebida, velocidade de match e preços de troca praticados. Esses dados têm alto valor para <strong>fabricantes de brinquedos, distribuidores, e analistas de varejo</strong>. Relatórios mensais anonimizados vendidos como produto B2B. Modelo similar ao Circana (antigo NPD) para o mercado de colecionáveis.</p>
+        <div class="mono-tags">
+          <span class="badge red">Dados</span>
+          <span class="badge blue">B2B</span>
+          <span class="badge yellow">Alto valor</span>
+        </div>
+        <div class="mono-meta">
+          <div><strong>Relatório mensal</strong>R$ 990–4.900</div>
+          <div><strong>API de dados</strong>R$ 4.900–19.900/mês</div>
+          <div><strong>Requisito</strong>100K+ usuários</div>
+        </div>
+      </div>
+      <div class="mono-rev">
+        <div class="rev-num" style="color:var(--yellow)">R$5K</div>
+        <div class="rev-label">relatório/mês</div>
+      </div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-card-inner">
+        <div class="mono-label">RECEITA 07 · EVENTOS</div>
+        <h3>MiniSwap Drop — Leilões e Eventos Temporários</h3>
+        <p>Eventos sazonais de 48–72h onde itens raros são colocados para "leilão de troca" — quem oferecer o melhor pacote de itens comuns leva o raro. O app cobra uma taxa de entrada no evento (paga em MiniCoins) e uma taxa sobre o lance vencedor. Eventos geram enorme buzz nas redes sociais e trazem novos usuários organicamente.</p>
+        <div class="mono-tags">
+          <span class="badge pink">Eventos</span>
+          <span class="badge red">FOMO</span>
+          <span class="badge purple">Viral</span>
+        </div>
+        <div class="mono-meta">
+          <div><strong>Entrada</strong>50 MiniCoins</div>
+          <div><strong>Taxa sobre lance</strong>10% em coins</div>
+          <div><strong>Frequência</strong>Mensal + datas especiais</div>
+        </div>
+      </div>
+      <div class="mono-rev">
+        <div class="rev-num" style="color:var(--pink)">R$3K</div>
+        <div class="rev-label">por evento</div>
+      </div>
+    </div>
+
+    <div class="mono-card">
+      <div class="mono-card-inner">
+        <div class="mono-label">RECEITA 08 · WHITE LABEL</div>
+        <h3>MiniSwap para Outras Comunidades</h3>
+        <p>Após validar o modelo com Mini Brands, licenciar a plataforma como <strong>white label</strong> para comunidades de Pokémon TCG, Hot Wheels, Funko Pop, Lorcana, ou qualquer colecionável com catálogo definido. O licenciado paga um setup fee e um royalty mensal sobre receita da plataforma. Crescimento sem custo de aquisição de usuário — a comunidade já existe.</p>
+        <div class="mono-tags">
+          <span class="badge green">White label</span>
+          <span class="badge blue">Escalável</span>
+          <span class="badge teal">B2B2C</span>
+        </div>
+        <div class="mono-meta">
+          <div><strong>Setup fee</strong>R$ 15.000–50.000</div>
+          <div><strong>Royalty</strong>15–20% da receita</div>
+          <div><strong>Prazo</strong>A partir do ano 2</div>
+        </div>
+      </div>
+      <div class="mono-rev">
+        <div class="rev-num" style="color:var(--green)">15%</div>
+        <div class="rev-label">royalty/receita</div>
+      </div>
+    </div>
+
+  </div>
+
+  <h3>Projeção de receita por canal — Ano 1</h3>
+  <div class="chart-wrap">
+    <div class="chart-title">RECEITA PROJETADA MENSAL — 12 MESES</div>
+    <div id="rev-legend" style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px;font-size:12px;color:#8A8680;font-family:'JetBrains Mono',monospace"></div>
+    <div style="position:relative;width:100%;height:300px">
+      <canvas id="revenueChart"></canvas>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 08 TECH STACK ═══ -->
+<section id="tech">
+  <div class="sec-eyebrow">
+    <span class="sec-num">08</span>
+    <span class="sec-tag" style="color:var(--blue)">Stack Técnica</span>
+  </div>
+  <h2>Como <em>construir</em> o MiniSwap</h2>
+
+  <p>A stack foi escolhida para equilibrar velocidade de desenvolvimento (MVP em 3 meses), custo operacional baixo e escalabilidade para 100K+ usuários. Time inicial necessário: <strong>2 devs mobile + 1 backend + 1 designer</strong>.</p>
+
+  <h3>Frontend / Mobile</h3>
+  <div class="stack-grid">
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--teal)"></div>
+      <div><div class="label">React Native</div><div class="sub">iOS + Android · Expo</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--purple)"></div>
+      <div><div class="label">Zustand</div><div class="sub">State management</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--blue)"></div>
+      <div><div class="label">React Query</div><div class="sub">Data fetching</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--yellow)"></div>
+      <div><div class="label">Reanimated 3</div><div class="sub">Animações nativas</div></div>
+    </div>
+  </div>
+
+  <h3>Backend & Infraestrutura</h3>
+  <div class="stack-grid">
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--green)"></div>
+      <div><div class="label">Supabase</div><div class="sub">DB + Auth + Realtime</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--teal)"></div>
+      <div><div class="label">PostgreSQL</div><div class="sub">Banco principal</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--accent)"></div>
+      <div><div class="label">Node.js + Fastify</div><div class="sub">API REST + match engine</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--purple)"></div>
+      <div><div class="label">Redis</div><div class="sub">Cache + match queue</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--blue)"></div>
+      <div><div class="label">Railway / Fly.io</div><div class="sub">Deploy backend</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--yellow)"></div>
+      <div><div class="label">Cloudflare R2</div><div class="sub">Storage de imagens</div></div>
+    </div>
+  </div>
+
+  <h3>Serviços externos críticos</h3>
+  <div class="stack-grid">
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--green)"></div>
+      <div><div class="label">Melhor Envio API</div><div class="sub">Fretes + etiquetas</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--accent)"></div>
+      <div><div class="label">Stripe / Pagar.me</div><div class="sub">Pagamentos BR</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--teal)"></div>
+      <div><div class="label">Firebase Cloud Msg</div><div class="sub">Push notifications</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--purple)"></div>
+      <div><div class="label">OpenAI API</div><div class="sub">Moderação de chat</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--yellow)"></div>
+      <div><div class="label">Sentry</div><div class="sub">Error tracking</div></div>
+    </div>
+    <div class="stack-item">
+      <div class="stack-dot" style="background:var(--blue)"></div>
+      <div><div class="label">Mixpanel</div><div class="sub">Analytics produto</div></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong>Custo mensal de infra estimado (MVP):</strong> Supabase free tier → $0 até 500MB. Railway backend → ~$20/mês. Cloudflare R2 → ~$5/mês. APIs externas → ~$50/mês. <strong>Total infra MVP: ~R$400/mês.</strong> Escala progressivamente com o volume de usuários — não há custo fixo alto no início.
+  </div>
+</section>
+
+<!-- ═══ 09 ROADMAP ═══ -->
+<section id="roadmap">
+  <div class="sec-eyebrow">
+    <span class="sec-num">09</span>
+    <span class="sec-tag" style="color:var(--accent2)">Roadmap</span>
+  </div>
+  <h2>Do zero ao <em>produto</em></h2>
+
+  <div class="roadmap">
+    <div class="roadmap-phase">
+      <div class="phase-tag" style="color:var(--accent)">FASE 01 · MÊS 1–2</div>
+      <h4>Fundação & Pesquisa</h4>
+      <ul>
+        <li>Entrevistas com 20+ colecionadores</li>
+        <li>Mapeamento do catálogo Mini Brands</li>
+        <li>Definição do modelo de dados</li>
+        <li>Protótipo Figma (5 telas core)</li>
+        <li>Registro da marca MiniSwap</li>
+        <li>Abertura PJ (ME ou LTDA)</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-tag" style="color:var(--teal)">FASE 02 · MÊS 3–5</div>
+      <h4>MVP Privado</h4>
+      <ul>
+        <li>Auth + perfil + @handle</li>
+        <li>Catálogo Mini Brands completo</li>
+        <li>Inventário + wishlist</li>
+        <li>Algoritmo de match v1</li>
+        <li>Chat anônimo básico</li>
+        <li>Integração Melhor Envio</li>
+        <li>Beta fechado: 200 usuários</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-tag" style="color:var(--purple)">FASE 03 · MÊS 6–8</div>
+      <h4>Lançamento Público</h4>
+      <ul>
+        <li>App Store + Google Play</li>
+        <li>Sistema de reputação</li>
+        <li>Assinatura Premium</li>
+        <li>Taxa de Troca Garantida</li>
+        <li>Campanha TikTok launch</li>
+        <li>Parcerias com influencers</li>
+        <li>Meta: 5.000 usuários</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-tag" style="color:var(--yellow)">FASE 04 · MÊS 9–12</div>
+      <h4>Crescimento & Receita</h4>
+      <ul>
+        <li>MiniCoins (moeda virtual)</li>
+        <li>Chain Match premium</li>
+        <li>Frete integrado com margem</li>
+        <li>Primeiro MiniSwap Drop</li>
+        <li>Parcerias B2B (distribuidores)</li>
+        <li>Meta: 25.000 usuários ativos</li>
+      </ul>
+    </div>
+    <div class="roadmap-phase">
+      <div class="phase-tag" style="color:var(--green)">FASE 05 · ANO 2</div>
+      <h4>Escala & Expansão</h4>
+      <ul>
+        <li>Expansão: Labubu, Pokémon TCG</li>
+        <li>White label para outras comunidades</li>
+        <li>MiniSwap Insights (dados B2B)</li>
+        <li>Expansão América Latina</li>
+        <li>Meta: 100.000 usuários</li>
+        <li>Seed round ou bootstrapped</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 10 KPIs ═══ -->
+<section id="kpis">
+  <div class="sec-eyebrow">
+    <span class="sec-num">10</span>
+    <span class="sec-tag" style="color:var(--green)">KPIs & Métricas</span>
+  </div>
+  <h2>O que <em>medir</em></h2>
+
+  <p>As métricas do MiniSwap são organizadas em três níveis: <strong>Saúde da Plataforma</strong> (quantas trocas acontecem), <strong>Monetização</strong> (quanto isso gera de receita) e <strong>Crescimento</strong> (quantos usuários chegam e ficam).</p>
+
+  <h3>Metas — Fim do Ano 1</h3>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--accent)">25K</div>
+      <div class="kpi-label">Usuários ativos/mês</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--teal)">8K</div>
+      <div class="kpi-label">Trocas concluídas/mês</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--purple)">3.750</div>
+      <div class="kpi-label">Assinantes Premium (15%)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--yellow)">R$85K</div>
+      <div class="kpi-label">MRR (Mês 12)</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--green)">4.7★</div>
+      <div class="kpi-label">Rating médio nas lojas</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val" style="color:var(--blue)">72%</div>
+      <div class="kpi-label">Retenção D30</div>
+    </div>
+  </div>
+
+  <h3>Dashboard de métricas</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Métrica</th><th>Definição</th><th>Meta M6</th><th>Meta M12</th><th>Alarme</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><strong>Match Rate</strong></td>
+          <td>% de usuários que recebem pelo menos 1 match por semana</td>
+          <td>45%</td>
+          <td>65%</td>
+          <td>&lt; 30%</td>
+        </tr>
+        <tr>
+          <td><strong>Trade Completion Rate</strong></td>
+          <td>% de matches aceitos que viram troca concluída</td>
+          <td>60%</td>
+          <td>75%</td>
+          <td>&lt; 50%</td>
+        </tr>
+        <tr>
+          <td><strong>Time to Match</strong></td>
+          <td>Tempo médio até o primeiro match após cadastro</td>
+          <td>&lt; 72h</td>
+          <td>&lt; 24h</td>
+          <td>&gt; 7 dias</td>
+        </tr>
+        <tr>
+          <td><strong>Premium Conversion</strong></td>
+          <td>% de usuários free que upgra dentro de 30 dias</td>
+          <td>8%</td>
+          <td>15%</td>
+          <td>&lt; 5%</td>
+        </tr>
+        <tr>
+          <td><strong>NPS</strong></td>
+          <td>Net Promoter Score — pergunta mensal in-app</td>
+          <td>+45</td>
+          <td>+60</td>
+          <td>&lt; +20</td>
+        </tr>
+        <tr>
+          <td><strong>Inventory Freshness</strong></td>
+          <td>% do inventário atualizado nos últimos 30 dias</td>
+          <td>70%</td>
+          <td>80%</td>
+          <td>&lt; 50%</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ═══ 11 RISCOS ═══ -->
+<section id="riscos">
+  <div class="sec-eyebrow">
+    <span class="sec-num">11</span>
+    <span class="sec-tag" style="color:var(--pink)">Riscos & Mitigações</span>
+  </div>
+  <h2>O que pode <em>dar errado</em></h2>
+
+  <div>
+    <div class="risk-item">
+      <div class="risk-severity alto">ALTO</div>
+      <div class="risk-content">
+        <h5>Cold start — poucos usuários, poucos matches</h5>
+        <p>No início, o app terá pouco inventário e poucas wishlist — o que gera poucos matches e frustra os primeiros usuários. <strong>Mitigação:</strong> Onboarding com incentivo (3 meses Premium grátis para early adopters). Campanha de seeding com 200 colecionadores ativos antes do lançamento público. Match artificial limitado com "banco de itens curados" da equipe no início.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-severity alto">ALTO</div>
+      <div class="risk-content">
+        <h5>Golpes e não-envio dos itens</h5>
+        <p>O principal risco operacional: usuário aceita troca, a outra parte posta (ou finge que postou) e o item nunca chega. <strong>Mitigação:</strong> Fundo de garantia (TTG), sistema de reputação, hold de score até confirmação de recebimento, moderação de denúncias e blacklist de infratores. Exigir foto do envio como prova antes da confirmação.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-severity medio">MÉDIO</div>
+      <div class="risk-content">
+        <h5>Declínio do hype de Mini Brands</h5>
+        <p>Se o interesse por Mini Brands diminuir, o volume de trocas cai junto. <strong>Mitigação:</strong> Estratégia de expansão para múltiplas categorias (Labubu, Pokémon, Hot Wheels) desde o planejamento. O app deve ser uma plataforma de colecionáveis, não um app de Mini Brands.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-severity medio">MÉDIO</div>
+      <div class="risk-content">
+        <h5>Rejeição de usuários menores (LGPD / menores)</h5>
+        <p>Usuários menores de 18 anos são parte importante do público, mas exigem proteções extras. Parentes preocupados podem reclamar. <strong>Mitigação:</strong> Contas para menores com aprovação parental explícita, moderação reforçada, zero opção de revelar endereço no chat, conformidade total com LGPD/ECA.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-severity medio">MÉDIO</div>
+      <div class="risk-content">
+        <h5>Concorrente grande entrando no espaço</h5>
+        <p>Mercado Livre, OLX ou a própria ZURU poderiam lançar funcionalidade similar. <strong>Mitigação:</strong> Vantagem de rede (primeiros a construir a comunidade ganham o mercado de match), especialização em colecionáveis vs. generalismo dos grandes, anonimato como diferencial defensável.</p>
+      </div>
+    </div>
+    <div class="risk-item">
+      <div class="risk-severity baixo">BAIXO</div>
+      <div class="risk-content">
+        <h5>Custos de moderação acima do esperado</h5>
+        <p>Se o chat gerar muitas denúncias, o custo de moderação humana pode ser alto. <strong>Mitigação:</strong> Automação máxima via LLM para filtragem de primeiro nível. Moderação humana apenas para casos escalados. Budget de 2–5% da receita alocado para moderação desde o início.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ 12 PROJEÇÕES ═══ -->
+<section id="projecoes">
+  <div class="sec-eyebrow">
+    <span class="sec-num">12</span>
+    <span class="sec-tag" style="color:var(--teal)">Projeções Financeiras</span>
+  </div>
+  <h2>Números que <em>fazem sentido</em></h2>
+
+  <h3>Investimento inicial necessário</h3>
+  <div class="table-wrap">
+    <table>
+      <thead><tr><th>Item</th><th>Custo estimado</th><th>Tipo</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Desenvolvimento MVP (3 devs × 4 meses)</strong></td><td>R$ 60.000–120.000</td><td>One-time</td></tr>
+        <tr><td><strong>Design UX/UI</strong></td><td>R$ 15.000–25.000</td><td>One-time</td></tr>
+        <tr><td><strong>Catálogo de produtos (curadoria)</strong></td><td>R$ 5.000–10.000</td><td>One-time</td></tr>
+        <tr><td><strong>Registro de marca + CNPJ</strong></td><td>R$ 3.000–5.000</td><td>One-time</td></tr>
+        <tr><td><strong>Marketing de lançamento</strong></td><td>R$ 20.000–40.000</td><td>One-time</td></tr>
+        <tr><td><strong>Infraestrutura (12 meses)</strong></td><td>R$ 5.000–15.000</td><td>Recorrente</td></tr>
+        <tr><td><strong>Fundo de garantia inicial</strong></td><td>R$ 10.000</td><td>Reserva</td></tr>
+        <tr><td><strong style="color:var(--text)">TOTAL ESTIMADO</strong></td><td><strong style="color:var(--accent)">R$ 118.000–225.000</strong></td><td>12 meses</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h3>Projeção de receita — 3 cenários</h3>
+  <div class="chart-wrap">
+    <div class="chart-title">MRR PROJETADO POR CENÁRIO (R$) — 24 MESES</div>
+    <div id="scen-legend" style="display:flex;flex-wrap:wrap;gap:16px;margin-bottom:14px;font-size:12px;color:#8A8680;font-family:'JetBrains Mono',monospace"></div>
+    <div style="position:relative;width:100%;height:320px">
+      <canvas id="scenariosChart"></canvas>
+    </div>
+  </div>
+
+  <div class="concept-grid">
+    <div class="concept-card" style="border-left:3px solid var(--muted2)">
+      <div class="concept-icon">Cenário Pessimista</div>
+      <h4>MRR Mês 12: R$25K</h4>
+      <p>5.000 usuários ativos, 8% premium, volume baixo de trocas. App funciona mas precisa de ajustes de produto. Break-even em 18–24 meses.</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--accent)">
+      <div class="concept-icon">Cenário Base</div>
+      <h4>MRR Mês 12: R$85K</h4>
+      <p>25.000 usuários ativos, 15% premium, 8.000 trocas/mês. App viável financeiramente. Break-even em 10–14 meses.</p>
+    </div>
+    <div class="concept-card" style="border-left:3px solid var(--teal)">
+      <div class="concept-icon">Cenário Otimista</div>
+      <h4>MRR Mês 12: R$250K</h4>
+      <p>75.000 usuários ativos, viral loop ativado, 20% premium, 25K trocas/mês. Candidato a investment round. Break-even em 6–8 meses.</p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /container -->
+
+<div class="playbook-footer">
+  <div>MiniSwap Playbook · v1.0 · Março 2026</div>
+  <div>Baseado no estudo de mercado Mini Brands / ZURU</div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+function fmtK(v) {
+  if (v === 0) return 'R$0';
+  return 'R$' + Math.round(v / 1000) + 'K';
+}
+
+function buildLegend(containerId, datasets) {
+  const el = document.getElementById(containerId);
+  if (!el) return;
+  el.innerHTML = datasets.map(d => {
+    const color = d.backgroundColor || d.borderColor;
+    return '<span style="display:inline-flex;align-items:center;gap:6px">'
+      + '<span style="width:10px;height:10px;border-radius:2px;background:' + (d.legendColor || color) + ';flex-shrink:0"></span>'
+      + d.label
+      + '</span>';
+  }).join('');
+}
+
+const gridColor = 'rgba(255,255,255,0.05)';
+const tickColor = '#5C5A56';
+const tickFont = { size: 11, family: "'JetBrains Mono', monospace" };
+
+/* ── GRÁFICO 1: Receita empilhada por canal ── */
+const revDatasets = [
+  {
+    label: 'Assinatura Premium',
+    legendColor: '#3DD68C',
+    data: [0, 0, 500, 1500, 4000, 8000, 14000, 22000, 32000, 44000, 58000, 74625],
+    backgroundColor: 'rgba(61,214,140,0.75)',
+    borderColor: 'rgba(61,214,140,0)',
+    borderRadius: 3,
+    borderSkipped: false
+  },
+  {
+    label: 'Taxa de Troca Garantida',
+    legendColor: '#FF8C42',
+    data: [0, 0, 200, 600, 1200, 2400, 3500, 4500, 5400, 6200, 6900, 7560],
+    backgroundColor: 'rgba(255,140,66,0.75)',
+    borderColor: 'rgba(255,140,66,0)',
+    borderRadius: 3,
+    borderSkipped: false
+  },
+  {
+    label: 'Frete integrado',
+    legendColor: '#2ECFBE',
+    data: [0, 0, 0, 0, 0, 400, 800, 1200, 1600, 2000, 2400, 2800],
+    backgroundColor: 'rgba(46,207,190,0.65)',
+    borderColor: 'rgba(46,207,190,0)',
+    borderRadius: 3,
+    borderSkipped: false
+  }
+];
+
+buildLegend('rev-legend', revDatasets);
+
+new Chart(document.getElementById('revenueChart'), {
+  type: 'bar',
+  data: {
+    labels: ['M1','M2','M3','M4','M5','M6','M7','M8','M9','M10','M11','M12'],
+    datasets: revDatasets
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    layout: { padding: { top: 16, right: 8, bottom: 4, left: 4 } },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#1A1A22',
+        borderColor: 'rgba(255,255,255,0.1)',
+        borderWidth: 1,
+        titleColor: '#EEEAE0',
+        bodyColor: '#8A8680',
+        padding: 12,
+        callbacks: {
+          label: ctx => ' ' + ctx.dataset.label + ': ' + fmtK(ctx.parsed.y)
+        }
+      }
+    },
+    scales: {
+      x: {
+        stacked: true,
+        ticks: { color: tickColor, font: tickFont, maxRotation: 0 },
+        grid: { color: gridColor },
+        border: { color: 'rgba(255,255,255,0.08)' }
+      },
+      y: {
+        stacked: true,
+        min: 0,
+        ticks: {
+          color: tickColor,
+          font: tickFont,
+          callback: v => fmtK(v),
+          maxTicksLimit: 7
+        },
+        grid: { color: gridColor },
+        border: { color: 'rgba(255,255,255,0.08)' }
+      }
+    }
+  }
+});
+
+/* ── GRÁFICO 2: Cenários de MRR 24 meses ── */
+const meses24 = Array.from({length:24}, (_,i) => 'M'+(i+1));
+
+const scenDatasets = [
+  {
+    label: 'Pessimista',
+    legendColor: '#5C5A56',
+    data: [0,0,300,800,1500,3000,4500,6000,8000,10000,13000,16000,19000,21000,22000,23000,24000,25000,26000,27000,27500,28000,28500,29000],
+    borderColor: '#8A8680',
+    backgroundColor: 'rgba(138,134,128,0.06)',
+    borderWidth: 1.5,
+    borderDash: [5,4],
+    tension: 0.4,
+    fill: true,
+    pointRadius: 0,
+    pointHoverRadius: 4
+  },
+  {
+    label: 'Cenário Base',
+    legendColor: '#FF4D2E',
+    data: [0,0,700,2100,5200,10800,18300,27700,39000,52200,67300,84985,95000,108000,122000,135000,148000,160000,172000,183000,194000,204000,213000,222000],
+    borderColor: '#FF4D2E',
+    backgroundColor: 'rgba(255,77,46,0.07)',
+    borderWidth: 2.5,
+    tension: 0.4,
+    fill: true,
+    pointRadius: 0,
+    pointHoverRadius: 5
+  },
+  {
+    label: 'Otimista',
+    legendColor: '#2ECFBE',
+    data: [0,0,1200,4000,10000,22000,40000,65000,100000,145000,195000,253000,310000,370000,430000,490000,550000,610000,670000,730000,780000,830000,870000,910000],
+    borderColor: '#2ECFBE',
+    backgroundColor: 'rgba(46,207,190,0.06)',
+    borderWidth: 2,
+    tension: 0.4,
+    fill: true,
+    pointRadius: 0,
+    pointHoverRadius: 5
+  }
+];
+
+buildLegend('scen-legend', scenDatasets);
+
+new Chart(document.getElementById('scenariosChart'), {
+  type: 'line',
+  data: { labels: meses24, datasets: scenDatasets },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    layout: { padding: { top: 16, right: 16, bottom: 4, left: 4 } },
+    interaction: { mode: 'index', intersect: false },
+    plugins: {
+      legend: { display: false },
+      tooltip: {
+        backgroundColor: '#1A1A22',
+        borderColor: 'rgba(255,255,255,0.1)',
+        borderWidth: 1,
+        titleColor: '#EEEAE0',
+        bodyColor: '#8A8680',
+        padding: 12,
+        callbacks: {
+          label: ctx => ' ' + ctx.dataset.label + ': ' + fmtK(ctx.parsed.y)
+        }
+      }
+    },
+    scales: {
+      x: {
+        ticks: {
+          color: tickColor,
+          font: tickFont,
+          maxTicksLimit: 12,
+          maxRotation: 0,
+          callback: (_, i) => (i % 2 === 0) ? meses24[i] : ''
+        },
+        grid: { color: gridColor },
+        border: { color: 'rgba(255,255,255,0.08)' }
+      },
+      y: {
+        min: 0,
+        ticks: {
+          color: tickColor,
+          font: tickFont,
+          callback: v => fmtK(v),
+          maxTicksLimit: 7
+        },
+        grid: { color: gridColor },
+        border: { color: 'rgba(255,255,255,0.08)' }
+      }
+    }
+  }
+});
+</script>
+</body>
+</html>
